@@ -10,7 +10,6 @@
 
 - **여기도** — 지역 문화 아카이빙 플랫폼. 인증·회원 도메인 담당. Redis 원자적 토큰 교체, 세션별 로그인 관리, 탈퇴 회원 인증 정책 구현
 - **다시찾음** — 분실물 탐색 모바일 웹. React·Spring Boot·배포 담당, 입력·좌표 정합성 및 AI 분석 계약 구현
-- **바비든든** — 교내 식당 주문 서비스. 메뉴·주문·관리자 인증, 주문 상태 전이와 이벤트 발행 흐름 구현
 - **Whatshu** — GDG 행사 출석 관리 서비스. 백엔드 구조와 배포 환경 설계
 - **Crossy HUFS** — 한국외대 캠퍼스 기반 3D 아케이드 게임. 프로젝트 리드 및 장애물 로직 구현
 
@@ -25,14 +24,14 @@ Java, Spring Boot, Spring Security, JPA, MySQL, Redis, Docker, AWS, JUnit 5
 
 ## 콘텐츠 수정
 
-대표 프로젝트의 원본은 `content/projects.json`입니다. 원본 수정 후 아래 명령으로 홈 요약과 상세 페이지를 함께 갱신합니다. 생성된 카드 구간과 `projects/*.html`은 직접 수정하지 않습니다.
+프로젝트의 원본은 `content/projects.json`입니다. 원본 수정 후 아래 명령으로 홈 요약과 상세 페이지를 함께 갱신합니다. 생성된 카드 구간과 `projects/*.html`은 직접 수정하지 않습니다.
 
 ```sh
 python3 scripts/build_portfolio.py
 ```
 
 - 홈: `index.html`
-- 사례 상세: `projects/yeogido.html`, `projects/dasi-find.html`
+- 사례 상세: `projects/yeogido.html`, `projects/dasi-find.html`, `projects/whatshu.html`, `projects/crossy-hufs.html`
 - 공통 스타일: `css/portfolio.css`
 - 내용 검토 사항: `docs/content-review.md`
 

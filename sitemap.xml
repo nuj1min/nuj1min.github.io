@@ -2,16 +2,18 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://nuj1min.github.io/</loc>
-    <lastmod>2026-09-25</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://nuj1min.github.io/projects/yeogido.html</loc>
-    <lastmod>2026-09-25</lastmod>
+    <lastmod>2026-12-13</lastmod>
   </url>
   <url>
     <loc>https://nuj1min.github.io/projects/dasi-find.html</loc>
-    <lastmod>2026-09-25</lastmod>
+    <lastmod>2026-12-13</lastmod>
   </url>
+  <url><loc>https://nuj1min.github.io/projects/whatshu.html</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://nuj1min.github.io/projects/crossy-hufs.html</loc><lastmod>2026-12-13</lastmod></url>
 </urlset>

@@ -2,6 +2,7 @@
 import json
 from html import escape
 from pathlib import Path
+from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 PROJECTS = json.loads((ROOT / 'content/projects.json').read_text())
@@ -15,7 +16,7 @@ def e(value):
 
 def links(items):
     return '<div class="evidence-links">' + ''.join(
-        f'<a href="{e(url)}" target="_blank" rel="noopener noreferrer">{e(label)} ↗</a>'
+        f'<a href="{e(url)}" target="_blank" rel="noopener noreferrer">{e(label)}</a>'
         for label, url in items) + '</div>'
 
 
@@ -24,93 +25,173 @@ def tags(project):
         f'<li>{e(tag)}</li>' for tag in project['tags']) + '</ul>'
 
 
+def mark(project, prefix=""):
+    return f'<img class="project-mark" src="{prefix}images/projects/{e(project["logo"])}" width="64" height="64" alt="">'
+
+
+def screen_image(screen, src):
+    return f'<img src="{src}" width="{int(screen["width"])}" height="{int(screen["height"])}" alt="{e(screen["alt"])}" loading="lazy">'
+
+
+def card_preview(project, detail_url):
+    images = [screen_image(screen, 'images/' + e(screen['image']))
+              for screen in project['screens'] if screen.get('preview')]
+    if not images:
+        return ""
+    return f'''<figure class="service-figure">
+          <a class="card-screens" href="{e(detail_url)}" aria-label="{e(project['name'])} 상세 페이지 열기">{''.join(images)}</a>
+        </figure>'''
+
+
+def project_tabs(project):
+    nav = []
+    for other in PROJECTS:
+        current = ' aria-current="page"' if other == project else ""
+        nav.append(f'<a href="{escape(other["slug"])}.html"{current}>{escape(other["name"])}</a>')
+    return "".join(nav)
+
+
+def repository_links(project):
+    repositories = []
+    for label, url in project["links"]:
+        address = urlsplit(url)
+        if address.hostname == "github.com" and len(address.path.strip("/").split("/")) == 2:
+            repositories.append((label, url))
+    return repositories
+
+
+def project_destinations(project):
+    destinations = []
+    if project.get("website"):
+        destinations.append(("웹사이트 방문", project["website"]))
+    destinations.extend(repository_links(project))
+    anchors = "".join(
+        f'<a href="{e(url)}" target="_blank" rel="noopener noreferrer">{e(label)}</a>'
+        for label, url in destinations
+    )
+    return f'<nav class="project-destinations" aria-label="프로젝트 바로가기">{anchors}</nav>' if anchors else ""
+
+
+def screen_gallery(project):
+    screens = []
+    for screen in project.get("screens", []):
+        src = "../images/" + e(screen["image"])
+        wide = ' class="screen-wide"' if screen.get("wide") else ''
+        screens.append(f'''<figure{wide}>
+          <a class="screen-image" href="{src}" target="_blank" rel="noopener noreferrer" aria-label="{e(screen['alt'])} 크게 보기">{screen_image(screen, src)}</a>
+        </figure>''')
+    if not screens:
+        return ""
+    return '<div class="screen-gallery" id="screens"><h3>프로젝트 화면</h3><div class="screen-grid">' + "".join(screens) + "</div></div>"
+
+
+def project_facts(project):
+    team_note = f' ({e(project["teamNote"])})' if project.get("teamNote") else ""
+    return f'''<dl class="case-period">
+          <div><dt>개발 기간:</dt> <dd>{e(project['period'])}</dd></div>
+          <div><dt>개발 인원:</dt> <dd>{e(project['team'])}명{team_note}</dd></div>
+        </dl>'''
+
+
 def card(project, index):
+    detail_url = f'projects/{project["slug"]}.html'
+    repositories = repository_links(project)
+    repo_button = ""
+    if repositories:
+        url = repositories[0][1]
+        repo_label = e(f'{project["name"]} GitHub 저장소')
+        repo_button = f'''<a class="github-icon-link" href="{e(url)}" target="_blank" rel="noopener noreferrer" aria-label="{repo_label}" title="{repo_label}"><img src="images/github-mark.svg" width="22" height="22" alt=""></a>'''
     return f'''<article class="case-preview" {'id="featured-project"' if index == 0 else ''}>
       <div class="case-preview-heading">
         <p class="eyebrow">Selected work / 0{index + 1}</p>
-        <h3>{e(project['name'])}<span>{e(project['english'])}</span></h3>
-        <p class="case-headline">{e(project['headline'])}</p>
-        <p class="project-summary">{e(project['summary'])}</p>
-        <p class="case-period">{e(project['period'])}</p>
+        <a class="work-title project-title-link" href="{e(detail_url)}">{mark(project)}<h3>{e(project['name'])}<span>{e(project['english'])}</span></h3></a>
+        <p class="project-summary">{e(project.get('cardSummary', project['summary']))}</p>
+        {project_facts(project)}
         {tags(project)}
       </div>
       <div class="case-preview-body">
         <p class="role-label">{e(project['role'])}</p>
         <p class="ownership">{e(project['ownership'])}</p>
-        <dl class="case-summary">
-          <div><dt>문제</dt><dd>{e(project['problem'])}</dd></div>
-          <div><dt>선택</dt><dd>{e(project['decision'])}</dd></div>
-          <div><dt>결과</dt><dd>{e(project['result'])}</dd></div>
-        </dl>
-        <div class="case-actions"><a class="button button-primary" href="projects/{e(project['slug'])}.html">문제 해결 과정 읽기 <span aria-hidden="true">↗</span></a>
-        <a class="text-link" href="{e(project['cases'][0]['links'][0][1])}" target="_blank" rel="noopener noreferrer">대표 PR ↗</a></div>
+
+        {card_preview(project, detail_url)}
+        <div class="case-actions"><a class="button button-primary" href="{e(detail_url)}" aria-label="{e(project['name'])} Show More">Show More</a>
+        {repo_button}</div>
       </div>
     </article>'''
 
 
+def scope_note(project, key):
+    return f'<p class="scope-note">{e(project[key])}</p>' if project.get(key) else ""
+
+
 def detail(project):
     scope = ''.join(f'<article><h3>{e(title)}</h3><p>{e(body)}</p></article>' for title, body in project['scope'])
-    flow = ''.join(f'<li>{e(step)}</li>' for step in project['flow'])
+    flow = ''.join(f'<li>{e(step)}</li>' for step in project.get('flow', []))
+    flow_figure = f'''<figure class="flow-figure"><figcaption>{e(project['flowTitle'])}</figcaption><ol>{flow}</ol></figure>''' if flow else ''
     cases = ''
     for index, case in enumerate(project['cases'], 1):
+        rows = []
+        for key, label in (("problem", "문제"), ("solution", "변경"), ("reason", "판단"), ("verification", "검증")):
+            if case.get(key):
+                style = ' class="verified"' if key == "verification" else ""
+                rows.append(f'<div{style}><dt>{label}</dt><dd>{e(case[key])}</dd></div>')
         cases += f'''<article class="case-study" id="case-{index}">
           <p class="eyebrow">Case 0{index}</p><h3>{e(case['title'])}</h3>
-          <dl class="case-breakdown">
-            <div><dt>문제</dt><dd>{e(case['problem'])}</dd></div>
-            <div><dt>변경</dt><dd>{e(case['solution'])}</dd></div>
-            <div><dt>판단</dt><dd>{e(case['reason'])}</dd></div>
-            <div class="verified"><dt>검증</dt><dd>{e(case['verification'])}</dd></div>
-          </dl>{links(case['links'])}</article>'''
+          <dl class="case-breakdown">{''.join(rows)}</dl>{links(case['links'])}</article>'''
     results = ''.join(f'<li>{e(result)}</li>' for result in project['results'])
-    visual = ''
-    if project['slug'] == 'yeogido':
-        visual = '''<figure class="service-figure"><img src="../images/yeogido-preview.jpg" width="1600" height="1512" alt="여기도 소상공인 홍보 기능 와이어프레임" loading="lazy"><figcaption>서비스 소개용 와이어프레임 · 소상공인 홍보 화면. 제 담당 영역은 인증·회원입니다.</figcaption></figure>'''
     return f'''<!doctype html>
 <html lang="ko">
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{e(project['name'])} | 김민준 프로젝트 사례</title>
   <meta name="description" content="{e(project['headline'])}. {e(project['ownership'])}">
-  <meta name="theme-color" content="#183e2e">
+  <meta name="theme-color" content="#0B1320">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌱</text></svg>">
   <link rel="canonical" href="https://nuj1min.github.io/projects/{e(project['slug'])}.html">
-  <link rel="stylesheet" href="../css/portfolio.css">
+  <link rel="stylesheet" href="../css/portfolio.css?v=navy-6">
+  <script src="../js/reveal.js?v=4" defer></script>
 </head>
 <body class="detail-page">
   <a class="skip-link" href="#main">본문으로 바로가기</a>
   <header class="site-header"><div class="container header-inner">
-    <a class="brand" href="../index.html"><strong>BEYOND CODE</strong><span>김민준 · 프로젝트 사례</span></a>
+    <a class="brand" href="../index.html" aria-label="dev.io · 김민준 포트폴리오 홈"><strong>dev.io</strong></a>
     <a class="header-cta" href="../index.html#projects">프로젝트 목록</a>
   </div></header>
   <main id="main">
     <div class="container detail-hero">
+      <nav class="work-tabs" aria-label="프로젝트 선택">{project_tabs(project)}</nav>
       <p class="eyebrow">{e(project['role'])}</p>
-      <h1>{e(project['name'])}</h1><p class="detail-subtitle">{e(project['headline'])}</p>
-      <p class="case-period">{e(project['period'])}</p>{tags(project)}
+      <div class="work-title">{mark(project, '../')}<h1>{e(project['name'])}</h1></div><p class="detail-subtitle">{e(project['headline'])}</p>
+      {project_facts(project)}{tags(project)}
+      {project_destinations(project)}
     </div>
     <div class="container detail-layout">
       <nav class="case-toc" aria-label="프로젝트 목차">
         <a href="#overview">01 프로젝트 소개</a><a href="#ownership">02 담당 범위</a>
-        <a href="#cases">03 문제 해결 과정</a><a href="#results">04 결과와 검증</a><a href="#resources">05 관련 자료</a>
+        <a href="#cases">03 문제 해결 과정</a><a href="#results">04 결과와 검증</a>
       </nav>
       <div class="detail-content">
         <section id="overview"><p class="eyebrow">Overview</p><h2>어떤 서비스인가요?</h2>
-          <p class="lead">{e(project['summary'])}</p>{visual}</section>
+          <p class="lead">{e(project['summary'])}</p>
+        <dl class="case-summary">
+          <div><dt>문제</dt><dd>{e(project['problem'])}</dd></div>
+          <div><dt>선택</dt><dd>{e(project['decision'])}</dd></div>
+          <div><dt>결과</dt><dd>{e(project['result'])}</dd></div>
+        </dl>
+          {screen_gallery(project)}</section>
         <section id="ownership"><p class="eyebrow">My contribution</p><h2>제가 맡은 범위</h2>
           <p class="lead">{e(project['ownership'])}</p><div class="scope-grid">{scope}</div>
-          <p class="scope-note">{e(project['boundary'])}</p>
-          <figure class="flow-figure"><figcaption>{e(project['flowTitle'])}</figcaption><ol>{flow}</ol><p>구현 구조 요약</p></figure>
+{scope_note(project, 'boundary')}
+{flow_figure}
         </section>
         <section id="cases"><p class="eyebrow">Problem → Decision → Evidence</p><h2>문제와 해결 과정</h2>{cases}</section>
         <section id="results"><p class="eyebrow">Results</p><h2>변경한 동작과 검증 근거</h2>
-          <ul class="result-list">{results}</ul><p class="scope-note">{e(project['note'])}</p>
-        </section>
-        <section id="resources"><p class="eyebrow">References</p><h2>코드와 변경 기록</h2>{links(project['links'])}
-          <p class="source-date">작성 기준 · 2026.09.25 / 제공된 프로젝트 복원 자료와 PR 검증 기록</p>
+          <ul class="result-list">{results}</ul>{scope_note(project, 'note')}
         </section>
       </div>
     </div>
   </main>
-  <footer class="site-footer"><div class="container footer-inner"><span>© 2026 Minjun Kim</span><a href="mailto:minjun0123@naver.com">minjun0123@naver.com</a><a href="../index.html#projects">프로젝트 목록</a></div></footer>
+  <footer class="site-footer"><div class="container footer-inner"><span lang="en">Minjun Kim · Division of Computer Engineering, Hankuk University of Foreign Studies</span><a href="mailto:minjun0123@naver.com">minjun0123@naver.com</a><a href="../index.html#projects">프로젝트 목록</a></div></footer>
 </body>
 </html>
 '''
@@ -122,7 +203,7 @@ if START not in html or END not in html:
     raise SystemExit('Missing generated-content markers in index.html')
 before, rest = html.split(START, 1)
 _, after = rest.split(END, 1)
-home.write_text(before + START + '\n' + '\n'.join(card(p, i) for i, p in enumerate(PROJECTS)) + '\n' + END + after)
+cards = "\n".join(card(project, i) for i, project in enumerate(PROJECTS))
+home.write_text(before + START + "\n" + cards + "\n" + END + after)
 for project in PROJECTS:
-    (ROOT / 'projects' / (project['slug'] + '.html')).write_text(detail(project))
-print('Generated home project cards and 2 detail pages.')
+    (ROOT / "projects" / (project["slug"] + ".html")).write_text(detail(project))
