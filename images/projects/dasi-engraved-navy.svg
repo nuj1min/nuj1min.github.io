@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256" role="img" aria-labelledby="title">
+  <title id="title">다시찾음 · 새긴 렌즈 · 딥 네이비</title>
+  <defs>
+    <linearGradient id="back" x1=".08" x2=".86" y2="1">
+      <stop offset="0" stop-color="#142842" stop-opacity="0.87"/><stop offset="0.52" stop-color="#142842" stop-opacity="0.96"/><stop offset="1" stop-color="#142842" stop-opacity="1"/>
+    </linearGradient>
+    <linearGradient id="face" x1=".12" x2=".85" y2="1">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.94"/><stop offset="0.48" stop-color="#FFFFFF" stop-opacity="0.83"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0.67"/>
+    </linearGradient>
+    <linearGradient id="rim" x2=".25" y2="1">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="1"/><stop offset="0.6" stop-color="#FFFFFF" stop-opacity="0.93"/><stop offset="1" stop-color="#142842" stop-opacity="0.31"/>
+    </linearGradient>
+    <linearGradient id="cut" x1=".18" x2=".83" y2=".9">
+      <stop offset="0" stop-color="#142842" stop-opacity="1"/><stop offset="0.53" stop-color="#142842" stop-opacity="0.99"/><stop offset="1" stop-color="#142842" stop-opacity="0.94"/>
+    </linearGradient>
+    <filter id="shadow" x="-.4" y="-.4" width="1.8" height="1.9"><feGaussianBlur stdDeviation="5.2"/></filter>
+    <g id="engraving">
+      <path d="m156 151 24 21" fill="none" stroke="currentColor" stroke-width="13.5" stroke-linecap="round"/>
+      <circle cx="133.5" cy="130.5" r="32.5" fill="none" stroke="currentColor" stroke-width="11.5"/>
+      <path fill="currentColor" fill-rule="evenodd" d="M133.5 111a13.1 13.1 0 0 0-13.1 13.1c0 8.2 7.6 17 12 21.8a1.5 1.5 0 0 0 2.2 0c4.4-4.8 12-13.6 12-21.8a13.1 13.1 0 0 0-13.1-13.1Zm0 7.9a5 5 0 1 1 0 10 5 5 0 1 1 0-10Z"/>
+    </g>
+    <mask id="opening" maskUnits="userSpaceOnUse" x="72" y="60" width="152" height="160">
+      <path d="M72 60h152v160H72z" fill="#fff"/>
+      <use href="#engraving" color="black"/>
+    </mask>
+  </defs>
+  <rect width="256" height="256" fill="#FFFFFF"/>
+  <g transform="rotate(-13 117 119)">
+    <rect x="39" y="46" width="147" height="154" rx="31" fill="#142842" opacity=".19" filter="url(#shadow)"/>
+    <rect x="38" y="37" width="147" height="154" rx="31" fill="url(#back)" stroke="#142842" stroke-width="1.4"/>
+    <path d="M50 51q8-12 23-12h80" fill="none" stroke="#FFFFFF" stroke-opacity=".74" stroke-width="2" stroke-linecap="round"/>
+  </g>
+  <g transform="rotate(7 146 145)">
+    <rect x="76" y="73" width="141" height="147" rx="30" fill="#142842" opacity=".24" filter="url(#shadow)"/>
+    <rect x="74.5" y="67" width="143" height="147" rx="30" fill="url(#cut)"/>
+    <rect x="75" y="66" width="142" height="146" rx="30" fill="url(#face)" mask="url(#opening)"/>
+    <rect x="75" y="66" width="142" height="146" rx="30" fill="none" stroke="url(#rim)" stroke-width="2.2"/>
+    <path d="M105 138a29 29 0 0 0 54-1" stroke="#FFFFFF" stroke-width="1.2" stroke-opacity=".58" fill="none" stroke-linecap="round"/>
+  </g>
+</svg>

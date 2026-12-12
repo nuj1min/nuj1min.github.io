@@ -3,17 +3,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>김민준 | Backend Developer</title>
-  <meta name="description" content="여기도 인증·회원과 다시찾음 풀스택 개발 사례를 담은 백엔드 개발자 김민준의 포트폴리오입니다.">
-  <meta name="theme-color" content="#10130f">
+  <title>김민준 | Product Engineer</title>
+  <meta name="description" content="여기도 인증·회원과 다시찾음 팀장 · 웹 단독 개발 사례를 담은 백엔드 개발자 김민준의 포트폴리오입니다.">
+  <meta name="theme-color" content="#0B1320">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ko_KR">
-  <meta property="og:title" content="김민준 | Backend Developer">
+  <meta property="og:title" content="김민준 | Product Engineer">
   <meta property="og:description" content="기능 구현에 그치지 않고, 실패 조건과 운영 흐름까지 설계합니다.">
   <meta property="og:url" content="https://nuj1min.github.io/">
   <link rel="canonical" href="https://nuj1min.github.io/">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌱</text></svg>">
-  <link rel="stylesheet" href="css/portfolio.css">
+  <link rel="stylesheet" href="css/portfolio.css?v=navy-12">
+  <script src="js/reveal.js?v=4" defer></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -35,9 +36,8 @@
 
   <header class="site-header">
     <div class="container header-inner">
-      <a class="brand" href="#home" aria-label="김민준 포트폴리오 홈">
-        <strong>BEYOND CODE</strong>
-        <span>PEOPLE · SYSTEMS · CODE</span>
+      <a class="brand" href="#home" aria-label="dev.io · 김민준 포트폴리오 홈">
+        <strong>dev.io</strong>
       </a>
       <nav class="site-nav" aria-label="주요 메뉴">
         <a href="#projects">Projects</a>
@@ -45,24 +45,16 @@
         <a href="#skills">Skills</a>
         <a href="#contact">Contact</a>
       </nav>
-      <a class="header-cta" href="https://github.com/nuj1min" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+      <a class="github-icon-link" href="https://github.com/nuj1min" target="_blank" rel="noopener noreferrer" aria-label="김민준 GitHub 프로필" title="김민준 GitHub 프로필"><img src="images/github-mark.svg" width="22" height="22" alt=""></a>
     </div>
   </header>
 
   <main id="main">
     <section class="hero" id="home">
-      <div class="hero-grid" aria-hidden="true"></div>
       <div class="container hero-layout">
         <div class="hero-copy">
           <p class="eyebrow"><span class="status-dot"></span> Backend Developer · Computer Engineering</p>
-          <h1>코드 너머, ‘사람’과<br><span>‘시스템’을 잇는 개발자 김민준</span>입니다.</h1>
-          <p class="hero-description">
-            인증의 실패 조건과 AI 연동 흐름을 설계합니다.<br>
-            화면부터 API·배포까지 연결하며, 변경의 이유를 코드와 검증 기록으로 남깁니다.
-          </p>
-          <div class="hero-actions">
-            <a class="button button-primary" href="#featured-project">대표 프로젝트 보기 <span aria-hidden="true">↓</span></a>
-          </div>
+          <h1>코드 너머, ‘사람’과<br><span>‘시스템’을 잇는 개발자 </span><br><em>김민준</em>입니다.</h1>
           <dl class="hero-facts" aria-label="핵심 정보">
             <div>
               <dt>Focus</dt>
@@ -81,15 +73,7 @@
 
         <div class="hero-visual">
           <div class="portrait-frame">
-            <img src="images/about-optimized.jpg" width="1200" height="900" alt="백엔드 개발자 김민준" fetchpriority="high">
-          </div>
-          <div class="floating-note note-top">
-            <span>01</span>
-            <p><strong>인증 흐름 설계</strong><br>JWT · OAuth · Redis</p>
-          </div>
-          <div class="floating-note note-bottom">
-            <span>02</span>
-            <p><strong>운영 조건 검증</strong><br>Test · Exception · State</p>
+            <img src="images/portrait-square.webp" width="1040" height="1040" alt="백엔드 개발자 김민준" fetchpriority="high">
           </div>
         </div>
       </div>
@@ -98,6 +82,7 @@
     <section class="signal-strip" aria-label="개발 역량 요약">
       <div class="container signal-grid">
         <div><span>Backend</span><strong>Spring Boot · JPA · MySQL</strong></div>
+        <div><span>Frontend</span><strong>React · TypeScript</strong></div>
         <div><span>Reliability</span><strong>Redis · JWT · JUnit 5</strong></div>
         <div><span>Delivery</span><strong>Docker · AWS · GitHub Actions</strong></div>
         <div><span>Collaboration</span><strong>API Contract · PR Review · PM</strong></div>
@@ -107,10 +92,7 @@
     <section class="section projects-section" id="projects">
       <div class="container">
         <div class="section-heading">
-          <div>
-            <p class="eyebrow">Selected Projects</p>
-            <h2>코드로 확인할 수 있는<br>문제 해결 과정</h2>
-          </div>
+          <h2 lang="en">Projects</h2>
           <p>프로젝트 전체 기능보다 제가 직접 맡고 결정한 영역을 중심으로 정리했습니다.</p>
         </div>
 
@@ -118,115 +100,100 @@
 <article class="case-preview" id="featured-project">
       <div class="case-preview-heading">
         <p class="eyebrow">Selected work / 01</p>
-        <h3>여기도<span>Yeogido</span></h3>
-        <p class="case-headline">동시 재발급과 여러 기기를 고려한 인증 흐름</p>
+        <a class="work-title project-title-link" href="projects/yeogido.html"><img class="project-mark" src="images/projects/yeogido-mark.png" width="64" height="64" alt=""><h3>여기도<span>Yeogido</span></h3></a>
         <p class="project-summary">지역의 숨은 명소와 문화행사, 소상공인 공간을 발견하고 여행 코스와 기록을 공유하는 지역 기반 여행 플랫폼입니다.</p>
-        <p class="case-period">2026.07부터 개발</p>
+        <dl class="case-period">
+          <div><dt>개발 기간:</dt> <dd>2026년 7월 ~ 12월</dd></div>
+          <div><dt>개발 인원:</dt> <dd>11명</dd></div>
+        </dl>
         <ul class="tag-list" aria-label="기술 스택"><li>Java</li><li>Spring Boot</li><li>Spring Security</li><li>JPA</li><li>MySQL</li><li>Redis</li><li>JUnit 5</li></ul>
       </div>
       <div class="case-preview-body">
-        <p class="role-label">Backend · 인증·회원 도메인</p>
+        <p class="role-label">개발팀원 · 백엔드 인증·회원</p>
         <p class="ownership">이메일·소셜 로그인부터 토큰 재발급, 프로필 관리, 비밀번호 재설정과 회원 탈퇴까지 인증·회원 도메인을 담당했습니다.</p>
-        <dl class="case-summary">
-          <div><dt>문제</dt><dd>동일 토큰의 동시 재발급, 기기 간 로그인 간섭, 탈퇴 계정의 인증 경로 누락을 다뤘습니다.</dd></div>
-          <div><dt>선택</dt><dd>Redis 원자적 교체와 세션별 저장을 적용하고, 인증 경로마다 회원 상태 검증을 반영했습니다.</dd></div>
-          <div><dt>결과</dt><dd>토큰 비교·교체 성공과 실패를 단위 테스트로 검증하고, 현재 세션 로그아웃과 탈퇴 시 전체 세션 정리를 구분했습니다.</dd></div>
-        </dl>
-        <div class="case-actions"><a class="button button-primary" href="projects/yeogido.html">문제 해결 과정 읽기 <span aria-hidden="true">↗</span></a>
-        <a class="text-link" href="https://github.com/yeogido/backend/pull/216" target="_blank" rel="noopener noreferrer">대표 PR ↗</a></div>
+
+        <figure class="service-figure">
+          <a class="card-screens" href="projects/yeogido.html" aria-label="여기도 상세 페이지 열기"><img src="images/screens/yeogido-home.webp" width="1512" height="799" alt="여기도 홈 · 여행지 탐색" loading="lazy"></a>
+        </figure>
+        <div class="case-actions"><a class="button button-primary" href="projects/yeogido.html" aria-label="여기도 Show More">Show More</a>
+        <a class="github-icon-link" href="https://github.com/yeogido/backend" target="_blank" rel="noopener noreferrer" aria-label="여기도 GitHub 저장소" title="여기도 GitHub 저장소"><img src="images/github-mark.svg" width="22" height="22" alt=""></a></div>
       </div>
     </article>
 <article class="case-preview" >
       <div class="case-preview-heading">
         <p class="eyebrow">Selected work / 02</p>
-        <h3>다시찾음<span>Dasi Find</span></h3>
-        <p class="case-headline">모바일 화면부터 AI 연동 API·배포까지</p>
+        <a class="work-title project-title-link" href="projects/dasi-find.html"><img class="project-mark" src="images/projects/dasi-engraved-navy.svg" width="64" height="64" alt=""><h3>다시찾음<span>Dasi Find</span></h3></a>
         <p class="project-summary">분실물의 사진·특징·시간·장소를 한 번 등록해 경찰청 공개 습득물 중 확인할 가치가 있는 후보를 찾도록 돕는 모바일 웹 프로젝트입니다.</p>
-        <p class="case-period">2026.08–09 개발 기록 기준</p>
+        <dl class="case-period">
+          <div><dt>개발 기간:</dt> <dd>2026년 7월 ~ 10월</dd></div>
+          <div><dt>개발 인원:</dt> <dd>4명 (웹 개발 1명)</dd></div>
+        </dl>
         <ul class="tag-list" aria-label="기술 스택"><li>React</li><li>TypeScript</li><li>Spring Boot</li><li>MySQL</li><li>S3</li><li>Docker</li><li>CloudFront</li><li>GitHub Actions</li></ul>
       </div>
       <div class="case-preview-body">
-        <p class="role-label">Full-stack · FE·BE·배포</p>
+        <p class="role-label">팀장 · 웹 단독 개발</p>
         <p class="ownership">React 프론트엔드와 Spring Boot 백엔드 개발부터 배포 환경 구성까지 담당했습니다. 화면 입력, API 계약, 인증·저장, 배포 경로를 연결했습니다.</p>
-        <dl class="case-summary">
-          <div><dt>문제</dt><dd>화면 입력과 저장 좌표의 불일치, 초기 JavaScript 크기, AI 서버와의 연동 실패 조건을 다뤘습니다.</dd></div>
-          <div><dt>선택</dt><dd>입력 계약을 맞추고 화면별 코드 분할을 적용했습니다. AI 분석은 내부 HTTP 계약으로 분리했습니다.</dd></div>
-          <div><dt>결과</dt><dd>당시 초기 JavaScript 빌드 크기를 약 540KB에서 265.54KB로 줄이고, 분석 결과 연결과 만료 경계를 검증했습니다.</dd></div>
+
+        <figure class="service-figure">
+          <a class="card-screens" href="projects/dasi-find.html" aria-label="다시찾음 상세 페이지 열기"><img src="images/screens/dasi-landing.webp" width="480" height="819" alt="공개 첫 화면 · 분실물 등록과 후보 확인 안내" loading="lazy"><img src="images/screens/dasi-login.webp" width="480" height="742" alt="로그인 · 수색카드와 후보 확인을 위한 진입 화면" loading="lazy"></a>
+        </figure>
+        <div class="case-actions"><a class="button button-primary" href="projects/dasi-find.html" aria-label="다시찾음 Show More">Show More</a>
+        <a class="github-icon-link" href="https://github.com/dasi-find/FE" target="_blank" rel="noopener noreferrer" aria-label="다시찾음 GitHub 저장소" title="다시찾음 GitHub 저장소"><img src="images/github-mark.svg" width="22" height="22" alt=""></a></div>
+      </div>
+    </article>
+<article class="case-preview" >
+      <div class="case-preview-heading">
+        <p class="eyebrow">Selected work / 03</p>
+        <a class="work-title project-title-link" href="projects/whatshu.html"><img class="project-mark" src="images/projects/whatshu-mark.png" width="64" height="64" alt=""><h3>Whatshu<span>Backend · Attendance Platform</span></h3></a>
+        <p class="project-summary">Google Form으로 분산되던 GDG 행사 출결을 세션·멤버 단위로 관리하는 모바일 출석 서비스입니다.</p>
+        <dl class="case-period">
+          <div><dt>개발 기간:</dt> <dd>2025년 6월 ~ 8월</dd></div>
+          <div><dt>개발 인원:</dt> <dd>4명</dd></div>
         </dl>
-        <div class="case-actions"><a class="button button-primary" href="projects/dasi-find.html">문제 해결 과정 읽기 <span aria-hidden="true">↗</span></a>
-        <a class="text-link" href="https://github.com/dasi-find/FE/pull/60" target="_blank" rel="noopener noreferrer">대표 PR ↗</a></div>
+        <ul class="tag-list" aria-label="기술 스택"><li>Java</li><li>Spring Boot</li><li>MySQL</li><li>Docker</li><li>AWS</li></ul>
+      </div>
+      <div class="case-preview-body">
+        <p class="role-label">팀원 · 백엔드</p>
+        <p class="ownership">Spring Boot API와 인증 구조를 설계하고 Swagger로 프론트엔드 팀과 요청·응답 형식을 공유했습니다. Docker로 서버를 구성하고 GitHub Actions에서 AWS EC2로 배포하는 작업도 맡았습니다.</p>
+
+        <figure class="service-figure">
+          <a class="card-screens" href="projects/whatshu.html" aria-label="Whatshu 상세 페이지 열기"><img src="images/whatshu-dashboard.webp" width="1440" height="818" alt="Whatshu 출석 관리 대시보드" loading="lazy"></a>
+        </figure>
+        <div class="case-actions"><a class="button button-primary" href="projects/whatshu.html" aria-label="Whatshu Show More">Show More</a>
+        <a class="github-icon-link" href="https://github.com/GDG-whatshu/BE" target="_blank" rel="noopener noreferrer" aria-label="Whatshu GitHub 저장소" title="Whatshu GitHub 저장소"><img src="images/github-mark.svg" width="22" height="22" alt=""></a></div>
+      </div>
+    </article>
+<article class="case-preview" >
+      <div class="case-preview-heading">
+        <p class="eyebrow">Selected work / 04</p>
+        <a class="work-title project-title-link" href="projects/crossy-hufs.html"><img class="project-mark" src="images/projects/crossy-boo-logo.png" width="64" height="64" alt=""><h3>Crossy HUFS<span>Project Lead · Unity</span></h3></a>
+        <p class="project-summary">한국외대 글로벌캠퍼스를 배경으로 재해석한 3D 아케이드 게임입니다.</p>
+        <dl class="case-period">
+          <div><dt>개발 기간:</dt> <dd>2025년 3월 ~ 5월</dd></div>
+          <div><dt>개발 인원:</dt> <dd>4명</dd></div>
+        </dl>
+        <ul class="tag-list" aria-label="기술 스택"><li>C#</li><li>Unity</li><li>OOP</li><li>GitHub Projects</li></ul>
+      </div>
+      <div class="case-preview-body">
+        <p class="role-label">팀장 · 맵 생성과 연동</p>
+        <p class="ownership">4명 팀의 팀장으로 게임 맵 생성을 맡고, 팀원들이 만든 기능을 하나의 게임으로 연결했습니다. 차량과 통나무의 생성·충돌 판정을 구현하고 데모 일정도 관리했습니다.</p>
+
+        <figure class="service-figure">
+          <a class="card-screens" href="projects/crossy-hufs.html" aria-label="Crossy HUFS 상세 페이지 열기"><img src="images/crossy-boo-start.webp" width="1440" height="900" alt="팀에서 만든 Boo 모델과 타이틀·플레이 버튼으로 구성한 시작 화면 시안" loading="lazy"></a>
+        </figure>
+        <div class="case-actions"><a class="button button-primary" href="projects/crossy-hufs.html" aria-label="Crossy HUFS Show More">Show More</a>
+        <a class="github-icon-link" href="https://github.com/nuj1min/Crossy_HUFS" target="_blank" rel="noopener noreferrer" aria-label="Crossy HUFS GitHub 저장소" title="Crossy HUFS GitHub 저장소"><img src="images/github-mark.svg" width="22" height="22" alt=""></a></div>
       </div>
     </article>
 <!-- selected-projects:end -->
-
-        <div class="other-projects-heading"><p class="eyebrow">More Projects</p><h3>다른 도메인에서 쌓은 경험</h3></div>
-        <div class="project-grid">
-          <article class="project-card babi-card">
-            <div class="card-topline">
-              <span>2026.07 — Present</span>
-              <a href="https://github.com/GDGOC-babidundeun/BE" target="_blank" rel="noopener noreferrer">Repository ↗</a>
-            </div>
-            <div class="babi-preview">
-              <img class="babi-user-preview" src="images/babi-user-preview.jpg" width="1400" height="1255" alt="바비든든 QR 주문 사용자 흐름 와이어프레임" loading="lazy">
-              <img class="babi-admin-preview" src="images/babi-admin-preview.jpg" width="1200" height="750" alt="바비든든 관리자 주문 현황 대시보드" loading="lazy">
-            </div>
-            <p class="project-type">Campus Cafeteria · QR Ordering Service</p>
-            <h3>바비든든</h3>
-            <p class="project-summary">교내 식당에서 QR로 메뉴를 확인하고 주문·결제·픽업 현황까지 연결하는 <strong>교내 식당 QR 주문 서비스</strong>입니다. 메뉴, 주문, 관리자 인증 영역을 구현했습니다.</p>
-            <ul class="bullet-list">
-              <li><strong>담당</strong> 메뉴·주문 API, 관리자 JWT 인증과 판매 상태 관리</li>
-              <li><strong>문제</strong> 품절·중복 옵션·최대 수량 위반과 허용되지 않은 주문 상태 변경을 통제해야 했습니다.</li>
-              <li><strong>해결</strong> 주문 생성 규칙을 검증하고 PREPARING → READY → COMPLETED 상태 전이를 제한했습니다.</li>
-              <li><strong>보완</strong> 트랜잭션 커밋 이후에만 주문 이벤트를 발행하도록 변경했습니다.</li>
-            </ul>
-            <ul class="tag-list"><li>Spring Boot</li><li>MySQL</li><li>Docker</li><li>JWT</li><li>JUnit 5</li></ul>
-          </article>
-
-          <article class="project-card whatshu-card">
-            <div class="card-topline"><span>2025.09 — 2026.02</span><a href="https://github.com/GDG-whatshu/BE" target="_blank" rel="noopener noreferrer">Repository ↗</a></div>
-            <div class="whatshu-image">
-              <img src="images/whatshu2.png" width="1918" height="1276" alt="Whatshu 출석 관리 대시보드" loading="lazy">
-            </div>
-            <p class="project-type">Backend · Attendance Platform</p>
-            <h3>Whatshu</h3>
-            <p class="project-summary">Google Form으로 분산되던 GDG 행사 출결을 세션·멤버 단위로 관리하는 모바일 출석 서비스입니다.</p>
-            <ul class="bullet-list">
-              <li><strong>문제</strong> Google Form으로 분산되던 행사 출결 정보를 세션·멤버 단위로 관리할 필요가 있었습니다.</li>
-              <li><strong>담당</strong> 백엔드 리드로 Spring Boot API·인증 구조와 배포 환경을 설계했습니다.</li>
-              <li><strong>협업</strong> Swagger로 프론트엔드와 요청·응답 계약을 공유했습니다.</li>
-              <li><strong>구현</strong> Docker·AWS EC2·GitHub Actions 기반 배포 환경을 구성했습니다.</li>
-            </ul>
-            <ul class="tag-list"><li>Java</li><li>Spring Boot</li><li>MySQL</li><li>Docker</li><li>AWS</li></ul>
-          </article>
-
-          <article class="project-card crossy-card">
-            <div class="card-topline">
-              <span>2025.03 — 2025.05</span>
-              <a href="https://github.com/nuj1min/Crossy_HUFS" target="_blank" rel="noopener noreferrer">Repository ↗</a>
-            </div>
-            <div class="crossy-image">
-              <img src="images/Crossy_HUFS_2.png" width="1214" height="688" alt="Crossy HUFS 게임 플레이 화면" loading="lazy">
-            </div>
-            <p class="project-type">Project Lead · Unity</p>
-            <h3>Crossy HUFS</h3>
-            <p class="project-summary">한국외대 글로벌캠퍼스를 배경으로 재해석한 3D 아케이드 게임입니다. 팀장으로 기획·일정·통합을 맡고 핵심 장애물 로직을 개발했습니다.</p>
-            <ul class="bullet-list">
-              <li><strong>담당</strong> 팀장으로 기획·일정·통합을 맡고 랜덤 장애물 생성 로직을 구현했습니다.</li>
-              <li><strong>개발</strong> 장애물 중복 배치를 방지하고 차량·통나무 생성과 충돌 처리 구조를 개선했습니다.</li>
-              <li><strong>협업</strong> 팀원 PR 통합과 빌드 안정화, 데모 일정 관리를 담당했습니다.</li>
-            </ul>
-            <ul class="tag-list"><li>C#</li><li>Unity</li><li>OOP</li><li>GitHub Projects</li></ul>
-          </article>
-        </div>
       </div>
     </section>
 
     <section class="section journey-section" id="journey">
-      <div class="container journey-layout">
-        <div class="journey-intro">
-          <p class="eyebrow">Journey</p>
-          <h2>역할이 커질수록<br>기준도 함께 만들었습니다.</h2>
-          <p>수업 프로젝트에서 시작해 팀 리드, 조직 운영, 여러 도메인이 맞물리는 백엔드 개발로 범위를 넓혀 왔습니다.</p>
+      <div class="container">
+        <div class="section-heading">
+          <h2 lang="en">Journey</h2>
+          <p>역할이 커질수록 기준도 함께 만들었습니다.</p>
         </div>
         <ol class="timeline">
           <li>
@@ -234,28 +201,39 @@
             <div><h3>첫 리더십과 서버 기초</h3><p>컴퓨터공학부 1학년 과대표 · 보안 학회 PNP</p><span>학우들의 의견을 조율하고 Linux 서버·TCP/IP를 학습했습니다.</span></div>
           </li>
           <li>
-            <time datetime="2025-03">2025.03 — 05</time>
-            <div><h3>Crossy HUFS 프로젝트 리드</h3><p>기획 · 개발 · 일정 · 코드 통합</p><span>처음으로 팀 전체의 결과와 개발 흐름을 책임졌습니다.</span></div>
+            <time datetime="2025-03">2025년 3월 ~ 5월</time>
+            <div><h3>Crossy HUFS 팀장</h3><p>개발 인원: 4명 · 기획 · 맵 생성 · 일정 · 코드 통합</p><span>처음으로 팀 전체의 결과와 개발 흐름을 책임졌습니다.</span></div>
           </li>
           <li>
             <time datetime="2025">2025</time>
             <div><h3>학생회 집행부장</h3><p>컴퓨터공학부 학생회</p><span>행사 기획과 구성원 간 커뮤니케이션을 운영하며 조율 경험을 쌓았습니다.</span></div>
           </li>
           <li>
-            <time datetime="2025-09">2025.09 — 2026.02</time>
-            <div><h3>Whatshu 백엔드 리드</h3><p>GDG 7기 Core Member</p><span>서버 아키텍처와 배포 환경, 프론트엔드 협업 기준을 설계했습니다.</span></div>
+            <time datetime="2025-06">2025년 6월 ~ 8월</time>
+            <div><h3>Whatshu 백엔드 팀원</h3><p>개발 인원: 4명 · GDG 7기 Core Member</p><span>서버 아키텍처와 배포 환경, 프론트엔드 협업 기준을 설계했습니다.</span></div>
           </li>
           <li>
-            <time datetime="2026-02">2026.02 — 08</time>
-            <div><h3>학생회 기획부장 · UMC 10기</h3><p>조직 기획과 Spring 백엔드 심화</p><span>조직 운영과 테스트 기반 서버 개발을 병행했습니다.</span></div>
+            <time datetime="2026-01">2026년 1월 ~ 12월</time>
+            <div><h3>학생회 기획부장</h3><p>컴퓨터공학부 학생회의 기획과 운영을 맡았습니다.</p></div>
           </li>
           <li>
-            <time datetime="2026-07">2026.07 — Present</time>
-            <div><h3>여기도 · 바비든든 백엔드</h3><p>인증/회원 · 메뉴/주문/관리자</p><span>경쟁 조건, 트랜잭션, 상태 전이처럼 운영 중 발생할 문제를 코드로 통제하고 있습니다.</span></div>
+            <time datetime="2026-02">2026년 2월 ~ 8월</time>
+            <div><h3>UMC 10기</h3><p>Spring 백엔드와 테스트 기반 서버 개발을 학습했습니다.</p></div>
           </li>
-          <li class="timeline-current">
-            <time datetime="2026-08">2026.08 — 09 개발 기록</time>
-            <div><h3>다시찾음 풀스택 개발</h3><p>React · Spring Boot · 배포 환경</p><span>모바일 화면과 API 계약을 연결하고, AI 분석 연동·수색카드 상태 경계를 구현했습니다.</span></div>
+          <li>
+            <time datetime="2026-07">2026년 7월 ~ 12월</time>
+            <div><h3>여기도 개발팀원</h3><p>개발 인원: 11명 · 백엔드 인증·회원</p><span>인증 요청의 경쟁 조건처럼 운영 중 발생할 문제를 코드로 통제하고 있습니다.</span></div>
+          </li>
+          <li>
+            <time datetime="2026-07">2026년 7월 ~ 10월</time>
+            <div><h3>다시찾음 팀장 · 웹 단독 개발</h3><p>개발 인원: 4명 (웹 개발 1명) · React · Spring Boot · 배포 환경</p><span>모바일 화면과 API 계약을 연결하고, AI 분석 연동·수색카드 상태 경계를 구현했습니다.</span></div>
+          </li>
+          <li class="timeline-current" id="umc-11">
+            <time datetime="2026-09">2026년 9월 ~ 2027년 2월</time>
+            <div>
+              <h3>UMC 11기 세션파트 운영진 <span class="activity-status">활동 중</span></h3>
+              <p>동아리 회원을 위한 세션을 직접 기획하고 진행하고 있습니다.</p>
+            </div>
           </li>
         </ol>
       </div>
@@ -263,15 +241,15 @@
 
     <section class="section skills-section" id="skills">
       <div class="container">
-        <div class="section-heading compact">
-          <div><p class="eyebrow">Skills by Evidence</p><h2>사용한 기술과<br>그 기술로 해결한 문제</h2></div>
+        <div class="section-heading">
+          <h2 lang="en">Skills</h2>
           <p>숙련도 퍼센트 대신 실제 적용 경험으로 설명합니다.</p>
         </div>
         <div class="skills-grid">
           <article>
             <span class="skill-number">01</span>
             <h3>Java · Spring Boot</h3>
-            <p>인증, 회원, 메뉴, 주문 API를 계층형 구조로 구현하고 트랜잭션 경계를 설계했습니다.</p>
+            <p>인증, 회원, 수색카드 API를 계층형 구조로 구현하고 트랜잭션 경계를 설계했습니다.</p>
           </article>
           <article>
             <span class="skill-number">02</span>
@@ -281,7 +259,7 @@
           <article>
             <span class="skill-number">03</span>
             <h3>MySQL · JPA</h3>
-            <p>도메인 관계를 모델링하고 UNIQUE 충돌, 조회 쿼리, 주문 데이터 정합성을 처리했습니다.</p>
+            <p>도메인 관계를 모델링하고 UNIQUE 충돌, 조회 쿼리, 수색카드 데이터 정합성을 처리했습니다.</p>
           </article>
           <article>
             <span class="skill-number">04</span>
@@ -302,18 +280,16 @@
       </div>
     </section>
 
-    <section class="section profile-section">
-      <div class="container profile-grid">
-        <div class="profile-copy">
-          <p class="eyebrow">About</p>
-          <h2>혼자 빠른 코드보다<br>팀이 오래 다룰 수 있는 코드를 지향합니다.</h2>
-          <p>낯선 요구사항을 작은 문제로 나누고, 실패 조건을 먼저 정의한 뒤 구현합니다. PR 리뷰와 API 명세를 통해 결정의 이유를 공유하고, 팀원이 다음 작업을 이어갈 수 있는 구조를 남기려 합니다.</p>
+    <section class="section profile-section" id="about">
+      <div class="container">
+        <div class="section-heading">
+          <h2 lang="en">About</h2>
         </div>
-        <div class="profile-details">
-          <div><span>Education</span><strong>한국외국어대학교 글로벌캠퍼스<br>컴퓨터공학부</strong></div>
-          <div><span>Certifications</span><strong>리눅스마스터 2급 · 2025.08<br>네트워크관리사 2급 · 2025.07</strong></div>
-          <div><span>Interested in</span><strong>Backend Architecture<br>Cloud Infrastructure</strong></div>
-        </div>
+        <dl class="profile-details">
+          <div><dt lang="en">Education</dt><dd>한국외국어대학교 글로벌캠퍼스<br>컴퓨터공학부</dd></div>
+          <div><dt lang="en">Certifications</dt><dd>리눅스마스터 2급 · 2025.08<br>네트워크관리사 2급 · 2025.07</dd></div>
+          <div><dt lang="en">Interested in</dt><dd lang="en">Backend Architecture<br>Cloud Infrastructure</dd></div>
+        </dl>
       </div>
     </section>
 
@@ -322,9 +298,9 @@
         <p class="eyebrow">Let’s build reliable systems</p>
         <h2>함께 풀고 싶은 문제가 있다면<br>편하게 연락해 주세요.</h2>
         <div class="contact-links">
-          <a href="mailto:minjun0123@naver.com">minjun0123@naver.com <span aria-hidden="true">↗</span></a>
-          <a href="https://github.com/nuj1min" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
-          <a href="https://www.instagram.com/nuj1min/" target="_blank" rel="noopener noreferrer">Instagram <span aria-hidden="true">↗</span></a>
+          <a href="mailto:minjun0123@naver.com">minjun0123@naver.com</a>
+          <a href="https://github.com/nuj1min" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://www.instagram.com/nuj1min/" target="_blank" rel="noopener noreferrer">Instagram</a>
         </div>
       </div>
     </section>
@@ -332,9 +308,8 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <span>© 2026 Minjun Kim</span>
-      <span>프로젝트 역할 · 판단 · 검증 기록</span>
-      <a href="#home">Back to top ↑</a>
+      <span lang="en">Minjun Kim · Division of Computer Engineering, Hankuk University of Foreign Studies</span>
+      <a href="#home">Back to top</a>
     </div>
   </footer>
 </body>
