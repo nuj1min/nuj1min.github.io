@@ -97,11 +97,18 @@ def screen_gallery(project):
     return '<div class="screen-gallery" id="screens"><h3>프로젝트 화면</h3><div class="screen-grid">' + "".join(screens) + "</div></div>"
 
 
-def project_facts(project):
-    team_note = f' ({e(project["teamNote"])})' if project.get("teamNote") else ""
+def project_facts(project, *, on_card=False):
+    team = f'{project["team"]}명'
+    if not on_card and project.get("teamNote"):
+        team += f' ({project["teamNote"]})'
+    facts = [("개발 기간", project["period"]), ("개발 인원", team)]
+    if on_card:
+        facts.extend([("팀 내 역할", project["role"]), ("담당 파트", project["part"])])
+    rows = '\n          '.join(
+        f'<div><dt>{label}:</dt> <dd>{e(value)}</dd></div>' for label, value in facts
+    )
     return f'''<dl class="case-period">
-          <div><dt>개발 기간:</dt> <dd>{e(project['period'])}</dd></div>
-          <div><dt>개발 인원:</dt> <dd>{e(project['team'])}명{team_note}</dd></div>
+          {rows}
         </dl>'''
 
 
@@ -118,13 +125,11 @@ def card(project, index):
       <div class="case-preview-heading">
         <p class="eyebrow" lang="en">Projects / {index + 1:02d} {service_status(project)}</p>
         <div class="project-title-row"><a class="work-title project-title-link" href="{e(detail_url)}">{mark(project)}<h3>{e(project['name'])}<span>{e(project['english'])}</span></h3></a>{service_link(project)}</div>
-        <p class="role-label">{e(project['role'])}</p>
         <p class="project-summary">{e(project['cardSummary'])}</p>
-        <p class="project-outcome">{e(project['cardOutcome'])}</p>
       </div>
       {card_preview(project, detail_url)}
       <div class="case-preview-body">
-        {project_facts(project)}
+        {project_facts(project, on_card=True)}
         {tags(project)}
         <div class="case-actions"><a class="button button-primary" href="{e(detail_url)}" aria-label="{e(project['name'])} Show More">Show More</a>
         {repo_button}</div>
@@ -168,7 +173,7 @@ def detail(project):
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌱</text></svg>">
   <link rel="canonical" href="https://nuj1min.github.io/projects/{e(project['slug'])}.html">
   <link rel="preload" href="../fonts/pretendard/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../css/portfolio.css?v=navy-18">
+  <link rel="stylesheet" href="../css/portfolio.css?v=navy-19">
   <script src="../js/reveal.js?v=5" defer></script>
 </head>
 <body class="detail-page">
@@ -182,7 +187,7 @@ def detail(project):
       <nav class="work-tabs" aria-label="프로젝트 선택">{project_tabs(project)}</nav>
       <div class="detail-intro">
         <div>
-          <p class="eyebrow">{e(project['role'])} {service_status(project)}</p>
+          <p class="eyebrow">{e(project['role'])} · {e(project['part'])} {service_status(project)}</p>
           <div class="project-title-row"><div class="work-title">{mark(project, '../')}<h1>{e(project['name'])}</h1></div>{service_link(project)}</div>
           <p class="detail-subtitle">{e(project['headline'])}</p>
           {project_facts(project)}{tags(project)}
