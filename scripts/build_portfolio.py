@@ -39,16 +39,6 @@ def screen_image(screen, src, loading="lazy"):
     return f'<img src="{src}" width="{int(screen["width"])}" height="{int(screen["height"])}" alt="{e(screen["alt"])}" loading="{loading}">'
 
 
-def card_preview(project, detail_url):
-    images = [screen_image(screen, 'images/' + e(screen['image']))
-              for screen in project['screens'] if screen.get('preview')]
-    if not images:
-        return ""
-    return f'''<figure class="service-figure">
-          <a class="preview-screens card-screens" href="{e(detail_url)}" aria-label="{e(project['name'])} 상세 페이지 열기">{''.join(images)}</a>
-        </figure>'''
-
-
 def project_tabs(project):
     nav = []
     for other in PROJECTS:
@@ -74,27 +64,63 @@ def project_destinations(project):
     return f'<nav class="project-destinations" aria-label="프로젝트 바로가기">{anchors}</nav>' if anchors else ""
 
 
-def screen_link(screen, loading="lazy"):
+def screen_link(screen, *, framed=False, loading="lazy"):
     src = "../images/" + e(screen["image"])
-    return f'<a class="screen-image" href="{src}" target="_blank" rel="noopener noreferrer" aria-label="{e(screen["alt"])} 크게 보기">{screen_image(screen, src, loading)}</a>'
+    image = screen_image(screen, src, loading)
+    if framed:
+        image = device_frame(screen, image)
+    return f'<a class="screen-image" href="{src}" target="_blank" rel="noopener noreferrer" aria-label="{e(screen["alt"])} 크게 보기">{image}</a>'
 
 
-def detail_preview(project):
-    screens = project["screens"]
-    links = ''.join(screen_link(s, "eager") for s in screens if s.get("preview"))
-    anchor = ' id="screens"' if all(s.get("preview") for s in screens) else ''
-    return f'<figure class="preview-screens detail-preview"{anchor}>{links}</figure>' if links else ""
+def device_frame(screen, image):
+    return f'<span class="device {e(screen["device"])}"><span class="display">{image}</span></span>'
+
+
+def device_classes(screens):
+    layout = "-".join(e(s["device"]) for s in screens)
+    return f'preview-screens devices-{layout}'
+
+
+def gallery_scenes(project):
+    # A named scene can reuse the hero image, or pair desktop and mobile views.
+    scenes = {}
+    for screen in project["screens"]:
+        if screen.get("preview") and not screen.get("scene"):
+            continue
+        scenes.setdefault(screen.get("scene", screen["image"]), []).append(screen)
+    return list(scenes.values())
+
+
+def project_preview(project, detail_url=None):
+    screens = [s for s in project["screens"] if s.get("preview")]
+    if not screens:
+        return ""
+    classes = device_classes(screens)
+    if detail_url:
+        images = ''.join(device_frame(s, screen_image(s, 'images/' + e(s["image"]))) for s in screens)
+        return f'''<figure class="service-figure">
+          <a class="{classes} card-screens" href="{e(detail_url)}" aria-label="{e(project['name'])} 상세 페이지 열기">{images}</a>
+        </figure>'''
+    links = ''.join(screen_link(s, framed=True, loading="eager") for s in screens)
+    anchor = '' if gallery_scenes(project) else ' id="screens"'
+    return f'<figure class="{classes} detail-preview"{anchor}>{links}</figure>'
 
 
 def screen_gallery(project):
-    remaining = [s for s in project["screens"] if not s.get("preview")]
-    if not remaining:
+    scenes = gallery_scenes(project)
+    if not scenes:
         return ""
-    screens = []
-    for screen in remaining:
-        wide = ' class="screen-wide"' if screen.get("wide") or len(remaining) == 1 else ''
-        screens.append(f'<figure{wide}>{screen_link(screen)}</figure>')
-    return '<div class="screen-gallery" id="screens"><h3>프로젝트 화면</h3><div class="screen-grid">' + "".join(screens) + "</div></div>"
+    figures = []
+    for screens in scenes:
+        title = screens[0].get("scene")
+        label = f'<figcaption>{e(title)}</figcaption>' if title else ''
+        if len(screens) > 1:
+            links = ''.join(screen_link(s, framed=True) for s in screens)
+            media = f'<div class="{device_classes(screens)}">{links}</div>'
+        else:
+            media = screen_link(screens[0])
+        figures.append(f'<figure>{label}{media}</figure>')
+    return '<div class="screen-gallery" id="screens"><h3>프로젝트 화면</h3><div class="screen-grid">' + "".join(figures) + "</div></div>"
 
 
 def project_facts(project):
@@ -127,7 +153,7 @@ def card(project, index):
         <div class="project-title-row"><a class="work-title project-title-link" href="{e(detail_url)}">{mark(project)}<h3>{e(project['name'])}<span>{e(project['english'])}</span></h3></a>{service_link(project)}</div>
         <p class="project-summary">{e(project['cardSummary'])}</p>
       </div>
-      {card_preview(project, detail_url)}
+      {project_preview(project, detail_url)}
       <div class="case-preview-body">
         {project_facts(project)}
         {tags(project)}
@@ -150,37 +176,22 @@ def feature_flow(flow):
 
 
 def project_cases(project):
-    summary = f'''<dl class="case-summary">
-            <div><dt>문제</dt><dd>{e(project['problem'])}</dd></div>
-            <div><dt>선택</dt><dd>{e(project['decision'])}</dd></div>
-            <div><dt>결과</dt><dd>{e(project['result'])}</dd></div>
-          </dl>'''
-    # A single case can already be fully described by the project summary.
-    if len(project['cases']) == 1:
-        case = project['cases'][0]
-        if (case.get('problem') == project['problem'] and case.get('solution') == project['decision']
-                and not case.get('reason') and not case.get('verification')):
-            return f'''<article class="case-study" id="case-1">
-          <p class="eyebrow" lang="en">Case 01</p><h3>{e(case['title'])}</h3>
-          {summary}</article>'''
-
-    cases = summary
+    cases = []
     for index, case in enumerate(project['cases'], 1):
-        rows = []
-        for key, label in (("problem", "문제"), ("solution", "변경"), ("reason", "판단"), ("verification", "검증")):
-            if case.get(key):
-                style = ' class="verified"' if key == "verification" else ""
-                rows.append(f'<div{style}><dt>{label}</dt><dd>{e(case[key])}</dd></div>')
-        cases += f'''<article class="case-study" id="case-{index}">
-          <p class="eyebrow" lang="en">Case 0{index}</p><h3>{e(case['title'])}</h3>
-          <dl class="case-breakdown">{''.join(rows)}</dl></article>'''
-    return cases
+        cases.append(f'''<article class="case-study" id="case-{index}">
+          <p class="eyebrow" lang="en">Case {index:02d}</p><h3>{e(case['title'])}</h3>
+          <dl class="case-breakdown">
+            <div><dt>문제</dt><dd>{e(case['problem'])}</dd></div>
+            <div><dt>선택</dt><dd>{e(case['solution'])}</dd></div>
+            <div><dt>결과</dt><dd>{e(case['result'])}</dd></div>
+          </dl>
+        </article>''')
+    return '\n'.join(cases)
 
 
 def detail(project):
     scope = ''.join(f'<article><h3>{e(title)}</h3><p>{e(body)}</p></article>' for title, body in project['scope'])
     flows = '\n'.join(feature_flow(flow) for flow in project['flows'])
-    results = ''.join(f'<li>{e(result)}</li>' for result in project['results'])
     return f'''<!doctype html>
 <html lang="ko">
 <head>
@@ -191,8 +202,8 @@ def detail(project):
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌱</text></svg>">
   <link rel="canonical" href="https://nuj1min.github.io/projects/{e(project['slug'])}.html">
   <link rel="preload" href="../fonts/pretendard/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../css/portfolio.css?v=navy-20">
-  <script src="../js/reveal.js?v=5" defer></script>
+  <link rel="stylesheet" href="../css/portfolio.css?v=navy-22">
+  <script src="../js/reveal.js?v=6" defer></script>
 </head>
 <body class="detail-page">
   <a class="skip-link" href="#main">본문으로 바로가기</a>
@@ -211,13 +222,13 @@ def detail(project):
           {project_facts(project)}{tags(project)}
           {project_destinations(project)}
         </div>
-        {detail_preview(project)}
+        {project_preview(project)}
       </div>
     </div>
     <div class="container detail-layout">
       <nav class="case-toc" aria-label="프로젝트 목차">
         <a href="#overview">01 프로젝트 소개</a><a href="#ownership">02 담당 범위</a>
-        <a href="#flows">03 기능 흐름</a><a href="#cases">04 문제 해결 과정</a><a href="#results">05 결과와 검증</a>
+        <a href="#flows">03 기능 흐름</a><a href="#cases">04 문제 해결 과정</a>
       </nav>
       <div class="detail-content">
         <section id="overview"><p class="eyebrow" lang="en">Overview</p><h2>어떤 서비스인가요?</h2>
@@ -228,11 +239,8 @@ def detail(project):
 {scope_note(project, 'boundary')}
         </section>
         <section id="flows"><h2>담당 기능의 작동 흐름</h2>{flows}</section>
-        <section id="cases"><p class="eyebrow" lang="en">Problem → Decision → Evidence</p><h2>문제와 해결 과정</h2>
+        <section id="cases"><h2 id="results">문제와 해결 과정</h2>
           {project_cases(project)}
-        </section>
-        <section id="results"><p class="eyebrow" lang="en">Results</p><h2>변경한 동작과 검증 근거</h2>
-          <ul class="result-list">{results}</ul>{scope_note(project, 'note')}
         </section>
       </div>
     </div>

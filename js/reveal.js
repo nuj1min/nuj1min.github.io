@@ -5,9 +5,9 @@
   const selectors = [
     '.hero-visual', '.hero-info', '.section-heading', '.case-preview', '.timeline > li',
     '.skills-grid > article', '.contact-inner',
-    '.detail-content h2', '.detail-content .lead', '.case-summary', '.scope-grid > article',
+    '.detail-content h2', '.detail-content .lead', '.scope-grid > article',
     '.screen-grid > figure', '.flow-figure',
-    '.case-study', '.result-list',
+    '.case-study',
   ];
   const items = document.querySelectorAll(selectors.join(', '));
   const observer = new IntersectionObserver(entries => {

@@ -8,8 +8,8 @@
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌱</text></svg>">
   <link rel="canonical" href="https://nuj1min.github.io/projects/dasi-find.html">
   <link rel="preload" href="../fonts/pretendard/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../css/portfolio.css?v=navy-20">
-  <script src="../js/reveal.js?v=5" defer></script>
+  <link rel="stylesheet" href="../css/portfolio.css?v=navy-22">
+  <script src="../js/reveal.js?v=6" defer></script>
 </head>
 <body class="detail-page">
   <a class="skip-link" href="#main">본문으로 바로가기</a>
@@ -33,13 +33,13 @@
         </dl><ul class="tag-list" aria-label="기술 스택"><li>React</li><li>TypeScript</li><li>Spring Boot</li><li>MySQL</li><li>S3</li><li>Docker</li><li>CloudFront</li><li>GitHub Actions</li></ul>
           <nav class="project-destinations" aria-label="프로젝트 바로가기"><a href="https://github.com/dasi-find/FE" target="_blank" rel="noopener noreferrer">프론트엔드 저장소</a><a href="https://github.com/dasi-find/BE" target="_blank" rel="noopener noreferrer">백엔드 저장소</a></nav>
         </div>
-        <figure class="preview-screens detail-preview" id="screens"><a class="screen-image" href="../images/screens/dasi-landing.webp" target="_blank" rel="noopener noreferrer" aria-label="공개 첫 화면 · 분실물 등록과 후보 확인 안내 크게 보기"><img src="../images/screens/dasi-landing.webp" width="480" height="819" alt="공개 첫 화면 · 분실물 등록과 후보 확인 안내" loading="eager"></a><a class="screen-image" href="../images/screens/dasi-login.webp" target="_blank" rel="noopener noreferrer" aria-label="로그인 · 수색카드와 후보 확인을 위한 진입 화면 크게 보기"><img src="../images/screens/dasi-login.webp" width="480" height="742" alt="로그인 · 수색카드와 후보 확인을 위한 진입 화면" loading="eager"></a></figure>
+        <figure class="preview-screens devices-phone-phone detail-preview" id="screens"><a class="screen-image" href="../images/screens/dasi-landing.webp" target="_blank" rel="noopener noreferrer" aria-label="공개 첫 화면 · 분실물 등록과 후보 확인 안내 크게 보기"><span class="device phone"><span class="display"><img src="../images/screens/dasi-landing.webp" width="780" height="1688" alt="공개 첫 화면 · 분실물 등록과 후보 확인 안내" loading="eager"></span></span></a><a class="screen-image" href="../images/screens/dasi-login.webp" target="_blank" rel="noopener noreferrer" aria-label="로그인 · 수색카드와 후보 확인을 위한 진입 화면 크게 보기"><span class="device phone"><span class="display"><img src="../images/screens/dasi-login.webp" width="780" height="1688" alt="로그인 · 수색카드와 후보 확인을 위한 진입 화면" loading="eager"></span></span></a></figure>
       </div>
     </div>
     <div class="container detail-layout">
       <nav class="case-toc" aria-label="프로젝트 목차">
         <a href="#overview">01 프로젝트 소개</a><a href="#ownership">02 담당 범위</a>
-        <a href="#flows">03 기능 흐름</a><a href="#cases">04 문제 해결 과정</a><a href="#results">05 결과와 검증</a>
+        <a href="#flows">03 기능 흐름</a><a href="#cases">04 문제 해결 과정</a>
       </nav>
       <div class="detail-content">
         <section id="overview"><p class="eyebrow" lang="en">Overview</p><h2>어떤 서비스인가요?</h2>
@@ -50,23 +50,39 @@
 <p class="scope-note">AI 모델 실행과 DATA 수집 영역은 별도 협업 영역입니다. 후보·알림 화면 구현과 추천·발송 서버의 완성 여부를 구분하며, 모델 정확도나 분실물 회수 성과는 주장하지 않습니다.</p>
         </section>
         <section id="flows"><h2>담당 기능의 작동 흐름</h2><figure class="flow-figure"><figcaption>분실물 입력부터 수색카드 생성까지</figcaption><ol role="list"><li><strong>분실 정보 입력</strong><p>사용자가 잃어버린 물건의 특징과 장소를 입력하고, 사진이 있으면 첨부합니다.</p></li><li><strong>분석 요청</strong><p>서버가 입력 내용을 AI 서비스에 보내고, 사진은 소유권을 확인한 뒤 임시 URL로 전달합니다.</p></li><li><strong>분석 결과 확인</strong><p>서버가 응답 형식을 검증해 저장하면 사용자가 화면에서 분석된 특징을 확인합니다.</p></li><li><strong>수색카드 생성</strong><p>사용자가 등록을 확정하면 본인의 미사용 분석 결과를 카드에 연결하고 수색을 시작합니다.</p></li></ol></figure></section>
-        <section id="cases"><p class="eyebrow" lang="en">Problem → Decision → Evidence</p><h2>문제와 해결 과정</h2>
-          <dl class="case-summary">
-            <div><dt>문제</dt><dd>화면 입력과 저장 좌표의 불일치, 초기 JavaScript 크기, AI 서버와의 연동 실패 조건을 다뤘습니다.</dd></div>
-            <div><dt>선택</dt><dd>입력 계약을 맞추고 화면별 코드 분할을 적용했습니다. AI 분석은 내부 HTTP 계약으로 분리했습니다.</dd></div>
-            <div><dt>결과</dt><dd>당시 초기 JavaScript 빌드 크기를 약 540KB에서 265.54KB로 줄이고, 분석 결과 연결과 만료 경계를 검증했습니다.</dd></div>
-          </dl><article class="case-study" id="case-1">
-          <p class="eyebrow" lang="en">Case 01</p><h3>사용자가 입력한 장소와 저장 좌표 맞추기</h3>
-          <dl class="case-breakdown"><div><dt>문제</dt><dd>지도에서 장소를 고른 후 장소명만 수정하면 기존 좌표가 남아, 화면에 보이는 장소와 실제 전송 좌표가 달라질 수 있었습니다.</dd></div><div><dt>변경</dt><dd>장소명·주소를 수정하면 좌표를 초기화하고 지도에서 다시 선택하도록 했습니다. 특징 필수 여부, 문자열 길이, 미래 날짜, 사진 제한도 백엔드 입력 제약과 대조해 생성·수정 화면에 함께 반영했습니다.</dd></div><div><dt>판단</dt><dd>입력 화면과 저장 계약을 함께 다루는 역할을 활용해, 사용자가 확인한 정보와 백엔드에 전달되는 값이 일치하도록 보완했습니다.</dd></div><div class="verified"><dt>검증</dt><dd>FE #60·#62에 입력·좌표 정합성 변경이 기록돼 있습니다. #62 당시 FE 전체 88개 테스트와 빌드·정적 검사 통과 기록을 확인했습니다.</dd></div></dl></article><article class="case-study" id="case-2">
+        <section id="cases"><h2 id="results">문제와 해결 과정</h2>
+          <article class="case-study" id="case-1">
+          <p class="eyebrow" lang="en">Case 01</p><h3>화면에 표시한 장소와 저장 좌표 맞추기</h3>
+          <dl class="case-breakdown">
+            <div><dt>문제</dt><dd>지도에서 장소를 고른 뒤 이름만 수정하면 이전 좌표가 남아, 화면에 표시한 장소와 서버에 보낸 위치가 달라질 수 있었습니다.</dd></div>
+            <div><dt>선택</dt><dd>장소명이나 주소를 바꾸면 좌표를 지우고 지도에서 다시 선택하도록 했습니다. 수색카드 작성·수정 화면의 필수 항목, 글자 수, 날짜, 사진 제한도 서버와 맞췄습니다.</dd></div>
+            <div><dt>결과</dt><dd>장소를 수정한 뒤에는 이전 좌표로 카드를 저장할 수 없게 됐습니다. 변경 당시 프론트엔드 테스트 88개와 빌드, 정적 검사를 모두 통과했습니다.</dd></div>
+          </dl>
+        </article>
+<article class="case-study" id="case-2">
           <p class="eyebrow" lang="en">Case 02</p><h3>첫 화면에 필요한 코드부터 내려받기</h3>
-          <dl class="case-breakdown"><div><dt>문제</dt><dd>모든 페이지 코드가 초기 JavaScript에 포함돼, 첫 화면을 여는 데 필요하지 않은 코드까지 함께 내려받는 구조였습니다.</dd></div><div><dt>변경</dt><dd>페이지를 동적 import로 분리해 현재 주소에 필요한 화면을 불러오도록 변경했습니다. 로딩 중 공통 화면을 표시하고 초기 랜딩 렌더링 테스트를 추가했습니다.</dd></div><div><dt>판단</dt><dd>화면 단위로 코드를 나누어 첫 진입 시 받아야 하는 JavaScript의 양을 줄였습니다.</dd></div><div class="verified"><dt>검증</dt><dd>FE #58 빌드 기록에서 초기 JavaScript가 약 540KB → 265.54KB로 약 51% 감소했습니다. 당시 82개 테스트와 빌드·정적 검사가 통과했습니다. 빌드 크기 감소이며 실제 로딩 시간 개선율은 아닙니다.</dd></div></dl></article><article class="case-study" id="case-3">
-          <p class="eyebrow" lang="en">Case 03</p><h3>AI 분석과 도메인 저장의 책임 분리</h3>
-          <dl class="case-breakdown"><div><dt>문제</dt><dd>AI 모델 구성과 서버 준비 상황이 달라져도 인증·저장 흐름은 독립적으로 개발할 수 있어야 했습니다. 연결 실패와 잘못된 분석 응답도 구분할 필요가 있었습니다.</dd></div><div><dt>변경</dt><dd>모델을 백엔드에서 직접 실행하는 대신 내부 분석 API를 호출했습니다. 사진이 없으면 빈 배열을 허용하고, 사진이 있으면 소유권 검증 후 유효기간이 제한된 Presigned URL을 전달했습니다. 응답 형식을 검증해 성공한 결과만 저장하고 연결·시간 초과와 응답 오류를 구분했습니다.</dd></div><div><dt>판단</dt><dd>BE는 인증·소유권·검증·저장을, AI는 모델 실행과 분석 JSON을 책임지는 계약으로 역할을 분리했습니다.</dd></div><div class="verified"><dt>검증</dt><dd>BE #42 당시 백엔드 전체 139개 테스트·빌드 통과, MySQL 8.4 Flyway V4 적용과 로컬 health UP 기록이 있습니다. 이는 AI 정확도 평가나 전체 추천 기능의 운영 검증이 아닙니다.</dd></div></dl></article><article class="case-study" id="case-4">
-          <p class="eyebrow" lang="en">Case 04</p><h3>재분석 결과 연결과 수색 만료 경계 보호</h3>
-          <dl class="case-breakdown"><div><dt>문제</dt><dd>다른 사용자의 분석 결과나 이미 사용된 결과가 카드에 연결되지 않아야 했고, 스케줄러가 실행되기 전에도 만료된 카드의 수정을 막아야 했습니다.</dd></div><div><dt>변경</dt><dd>분석 결과의 소유권·사용 여부와 카드 ACTIVE 상태를 검증하고 잠금 조회 후 카드·위치를 한 트랜잭션으로 갱신했습니다. 만료 작업은 ACTIVE 카드만 조건부 갱신하고, 수정·종료 요청에서도 만료 시각을 직접 검사했습니다.</dd></div><div><dt>판단</dt><dd>정기 작업 외에도 요청 시점에서 상태 경계를 확인하고, 이미 종료된 정보는 반복 실행으로 바뀌지 않도록 했습니다.</dd></div><div class="verified"><dt>검증</dt><dd>BE #52에 재분석 연결·카드 및 위치 갱신·이미지 유지 테스트, #60에 시간 경계·대상 선별·종료 정보 보존·반복 실행·만료 후 요청 거절 테스트 통과 기록이 있습니다.</dd></div></dl></article>
-        </section>
-        <section id="results"><p class="eyebrow" lang="en">Results</p><h2>변경한 동작과 검증 근거</h2>
-          <ul class="result-list"><li>FE·BE 입력 제약을 맞추고 장소 정보와 좌표의 불일치를 방지하도록 보완했습니다.</li><li>초기 JavaScript 빌드 크기를 약 51% 줄였습니다. 측정 기준은 FE #58의 당시 산출물입니다.</li><li>AI 연동의 오류·저장 계약을 분리하고 재분석 결과의 연결 제약과 수색 만료 경계를 검증했습니다.</li></ul><p class="scope-note">테스트 수와 빌드 수치는 각 PR 시점의 기록이며 최신 전체 테스트 수로 합산하지 않았습니다. 사진 누락 시 가중치 재분배와 후보 적합도 정책은 설계 영역으로, 매칭 엔진의 구현·평가 완료와 구분합니다.</p>
+          <dl class="case-breakdown">
+            <div><dt>문제</dt><dd>첫 방문에 모든 페이지의 JavaScript를 내려받아, 사용자가 아직 열지 않은 화면의 코드까지 전송했습니다.</dd></div>
+            <div><dt>선택</dt><dd>현재 페이지에 필요한 코드만 불러오도록 페이지별로 동적 import를 적용했습니다. 로딩 중에는 공통 화면을 보여주고 첫 화면이 정상적으로 표시되는지 확인하는 테스트를 추가했습니다.</dd></div>
+            <div><dt>결과</dt><dd>초기 JavaScript 빌드 크기를 약 540KB에서 265.54KB로 약 51% 줄였습니다. 당시 테스트 82개와 빌드, 정적 검사를 통과했습니다. 실제 로딩 시간의 변화는 따로 측정해야 합니다.</dd></div>
+          </dl>
+        </article>
+<article class="case-study" id="case-3">
+          <p class="eyebrow" lang="en">Case 03</p><h3>AI 분석 요청과 결과 저장 분리</h3>
+          <dl class="case-breakdown">
+            <div><dt>문제</dt><dd>AI 모델이나 서버 구성이 바뀌어도 인증과 저장 기능은 독립적으로 개발할 수 있어야 했습니다. 연결 실패와 잘못된 분석 응답도 구별해야 했습니다.</dd></div>
+            <div><dt>선택</dt><dd>모델 실행은 내부 HTTP API로 요청하고, 백엔드는 사진 소유권과 응답 형식을 검증한 뒤 성공한 결과만 저장했습니다. 사진이 있으면 만료 시간이 있는 S3 URL을, 없으면 빈 배열을 보냈습니다.</dd></div>
+            <div><dt>결과</dt><dd>연결 실패, 시간 초과, 응답 형식 오류를 구분해 처리했습니다. 당시 백엔드 테스트 139개와 빌드를 통과했고, MySQL 8.4에 Flyway V4를 적용해 로컬 서버 기동을 확인했습니다. 사진이 없을 때의 가중치 조정과 후보 적합도 기준은 설계 단계까지 다뤘습니다.</dd></div>
+          </dl>
+        </article>
+<article class="case-study" id="case-4">
+          <p class="eyebrow" lang="en">Case 04</p><h3>수색카드 재분석과 만료 시점 처리</h3>
+          <dl class="case-breakdown">
+            <div><dt>문제</dt><dd>본인이 아직 사용하지 않은 분석 결과만 카드에 연결해야 했습니다. 정기 작업이 실행되기 전이라도 수색 기간이 끝난 카드의 수정은 막아야 했습니다.</dd></div>
+            <div><dt>선택</dt><dd>분석 결과의 소유자와 사용 여부를 확인하고, 활성 상태의 카드를 잠근 뒤 위치와 함께 한 트랜잭션에서 수정했습니다. 만료 작업은 활성 카드만 대상으로 삼고, 수정·종료 요청에서도 만료 시각을 직접 확인했습니다.</dd></div>
+            <div><dt>결과</dt><dd>재분석 결과를 연결하면 기존 사진을 유지하면서 카드와 위치가 함께 바뀌는지 테스트했습니다. 만료 시점부터 요청을 거절하고, 만료 작업을 반복해도 이미 종료된 카드의 정보가 유지되는지 확인했습니다.</dd></div>
+          </dl>
+        </article>
         </section>
       </div>
     </div>
