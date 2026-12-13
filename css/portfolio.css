@@ -100,9 +100,7 @@ p, h1, h2, h3, figure, dl, dd { margin: 0; }
 .hero-info dd { font-size: 15px; font-weight: 500; line-height: 1.55; letter-spacing: -.01em; }
 .major { display: inline-block; }
 .certifications { list-style: none; padding: 0; margin: 0; }
-.certifications li { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 8px; }
 .certifications li + li { margin-top: 4px; }
-.certifications time { color: var(--quiet); font-size: 12px; font-variant-numeric: tabular-nums; white-space: nowrap; }
 
 .section { padding-block: clamp(60px, 7.5vw, 110px); }
 .section-heading { display: grid; justify-items: center; gap: 12px; margin-bottom: clamp(28px, 4vw, 52px); text-align: center; text-wrap: balance; }
