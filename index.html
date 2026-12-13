@@ -13,7 +13,7 @@
   <meta property="og:url" content="https://nuj1min.github.io/">
   <link rel="canonical" href="https://nuj1min.github.io/">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌱</text></svg>">
-  <link rel="stylesheet" href="css/portfolio.css?v=navy-12">
+  <link rel="stylesheet" href="css/portfolio.css?v=navy-13">
   <script src="js/reveal.js?v=4" defer></script>
   <script type="application/ld+json">
   {
@@ -76,6 +76,15 @@
             <img src="images/portrait-square.webp" width="1040" height="1040" alt="김민준의 프로필 사진" fetchpriority="high">
           </div>
         </div>
+        <section class="hero-about" id="about" aria-labelledby="about-title">
+          <h2 id="about-title" lang="en">About</h2>
+          <p>제가 공부해 온 과정과 요즘 관심 있는 분야를 소개합니다.</p>
+          <dl class="profile-details">
+            <div><dt lang="en">Education</dt><dd>한국외국어대학교 글로벌캠퍼스<br>컴퓨터공학부</dd></div>
+            <div><dt lang="en">Certifications</dt><dd>리눅스마스터 2급 · 2025.08<br>네트워크관리사 2급 · 2025.07</dd></div>
+            <div><dt lang="en">Interested in</dt><dd lang="en">Backend Architecture<br>Cloud Infrastructure</dd></div>
+          </dl>
+        </section>
       </div>
     </section>
 
@@ -99,8 +108,8 @@
         <!-- selected-projects:start -->
 <article class="case-preview" id="featured-project">
       <div class="case-preview-heading">
-        <p class="eyebrow">Selected work / 01</p>
-        <a class="work-title project-title-link" href="projects/yeogido.html"><img class="project-mark" src="images/projects/yeogido-mark.png" width="64" height="64" alt=""><h3>여기도<span>Yeogido</span></h3></a>
+        <p class="eyebrow">Selected work / 01 <span class="service-status live">운영 중</span></p>
+        <div class="project-title-row"><a class="work-title project-title-link" href="projects/yeogido.html"><img class="project-mark" src="images/projects/yeogido-mark.png" width="64" height="64" alt=""><h3>여기도<span>Yeogido</span></h3></a><a class="service-url" href="https://frontend-rust-psi-13.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="여기도 서비스 방문 · frontend-rust-psi-13.vercel.app">frontend-rust-psi-13.vercel.app</a></div>
         <p class="project-summary">지역의 숨은 명소와 문화행사, 소상공인 공간을 발견하고 여행 코스와 기록을 공유하는 지역 기반 여행 플랫폼입니다.</p>
         <dl class="case-period">
           <div><dt>개발 기간:</dt> <dd>2026년 7월 ~ 12월</dd></div>
@@ -121,8 +130,8 @@
     </article>
 <article class="case-preview" >
       <div class="case-preview-heading">
-        <p class="eyebrow">Selected work / 02</p>
-        <a class="work-title project-title-link" href="projects/dasi-find.html"><img class="project-mark" src="images/projects/dasi-engraved-navy.svg" width="64" height="64" alt=""><h3>다시찾음<span>Dasi Find</span></h3></a>
+        <p class="eyebrow">Selected work / 02 <span class="service-status live">운영 중</span></p>
+        <div class="project-title-row"><a class="work-title project-title-link" href="projects/dasi-find.html"><img class="project-mark" src="images/projects/dasi-engraved-navy.svg" width="64" height="64" alt=""><h3>다시찾음<span>Dasi Find</span></h3></a><a class="service-url" href="https://dasifind.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="다시찾음 서비스 방문 · dasifind.vercel.app">dasifind.vercel.app</a></div>
         <p class="project-summary">분실물의 사진·특징·시간·장소를 한 번 등록해 경찰청 공개 습득물 중 확인할 가치가 있는 후보를 찾도록 돕는 모바일 웹 프로젝트입니다.</p>
         <dl class="case-period">
           <div><dt>개발 기간:</dt> <dd>2026년 7월 ~ 10월</dd></div>
@@ -143,8 +152,8 @@
     </article>
 <article class="case-preview" >
       <div class="case-preview-heading">
-        <p class="eyebrow">Selected work / 03</p>
-        <a class="work-title project-title-link" href="projects/whatshu.html"><img class="project-mark" src="images/projects/whatshu-mark.png" width="64" height="64" alt=""><h3>Whatshu<span>Backend · Attendance Platform</span></h3></a>
+        <p class="eyebrow">Selected work / 03 <span class="service-status stopped">운영 중단</span></p>
+        <div class="project-title-row"><a class="work-title project-title-link" href="projects/whatshu.html"><img class="project-mark" src="images/projects/whatshu-mark.png" width="64" height="64" alt=""><h3>Whatshu<span>Backend · Attendance Platform</span></h3></a></div>
         <p class="project-summary">Google Form으로 분산되던 GDG 행사 출결을 세션·멤버 단위로 관리하는 모바일 출석 서비스입니다.</p>
         <dl class="case-period">
           <div><dt>개발 기간:</dt> <dd>2025년 6월 ~ 8월</dd></div>
@@ -165,8 +174,8 @@
     </article>
 <article class="case-preview" >
       <div class="case-preview-heading">
-        <p class="eyebrow">Selected work / 04</p>
-        <a class="work-title project-title-link" href="projects/crossy-hufs.html"><img class="project-mark" src="images/projects/crossy-boo-logo.png" width="64" height="64" alt=""><h3>Crossy HUFS<span>Project Lead · Unity</span></h3></a>
+        <p class="eyebrow">Selected work / 04 <span class="service-status stopped">운영 중단</span></p>
+        <div class="project-title-row"><a class="work-title project-title-link" href="projects/crossy-hufs.html"><img class="project-mark" src="images/projects/crossy-boo-logo.png" width="64" height="64" alt=""><h3>Crossy HUFS<span>Project Lead · Unity</span></h3></a></div>
         <p class="project-summary">한국외대 글로벌캠퍼스를 배경으로 재해석한 3D 아케이드 게임입니다.</p>
         <dl class="case-period">
           <div><dt>개발 기간:</dt> <dd>2025년 3월 ~ 5월</dd></div>
@@ -277,20 +286,6 @@
             <p>다시찾음의 EC2·Docker Compose와 GitHub Actions·OIDC·SSM 배포, CloudFront HTTPS 연결을 구성했습니다.</p>
           </article>
         </div>
-      </div>
-    </section>
-
-    <section class="section profile-section" id="about">
-      <div class="container">
-        <div class="section-heading">
-          <h2 lang="en">About</h2>
-          <p>제가 공부해 온 과정과 요즘 관심 있는 분야를 소개합니다.</p>
-        </div>
-        <dl class="profile-details">
-          <div><dt lang="en">Education</dt><dd>한국외국어대학교 글로벌캠퍼스<br>컴퓨터공학부</dd></div>
-          <div><dt lang="en">Certifications</dt><dd>리눅스마스터 2급 · 2025.08<br>네트워크관리사 2급 · 2025.07</dd></div>
-          <div><dt lang="en">Interested in</dt><dd lang="en">Backend Architecture<br>Cloud Infrastructure</dd></div>
-        </dl>
       </div>
     </section>
 

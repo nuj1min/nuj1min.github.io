@@ -7,7 +7,7 @@
   <meta name="theme-color" content="#0B1320">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌱</text></svg>">
   <link rel="canonical" href="https://nuj1min.github.io/projects/whatshu.html">
-  <link rel="stylesheet" href="../css/portfolio.css?v=navy-6">
+  <link rel="stylesheet" href="../css/portfolio.css?v=navy-13">
   <script src="../js/reveal.js?v=4" defer></script>
 </head>
 <body class="detail-page">
@@ -19,8 +19,8 @@
   <main id="main">
     <div class="container detail-hero">
       <nav class="work-tabs" aria-label="프로젝트 선택"><a href="yeogido.html">여기도</a><a href="dasi-find.html">다시찾음</a><a href="whatshu.html" aria-current="page">Whatshu</a><a href="crossy-hufs.html">Crossy HUFS</a></nav>
-      <p class="eyebrow">팀원 · 백엔드</p>
-      <div class="work-title"><img class="project-mark" src="../images/projects/whatshu-mark.png" width="64" height="64" alt=""><h1>Whatshu</h1></div><p class="detail-subtitle">세션별로 확인하는 GDG 행사 출석</p>
+      <p class="eyebrow">팀원 · 백엔드 <span class="service-status stopped">운영 중단</span></p>
+      <div class="project-title-row"><div class="work-title"><img class="project-mark" src="../images/projects/whatshu-mark.png" width="64" height="64" alt=""><h1>Whatshu</h1></div></div><p class="detail-subtitle">세션별로 확인하는 GDG 행사 출석</p>
       <dl class="case-period">
           <div><dt>개발 기간:</dt> <dd>2025년 6월 ~ 8월</dd></div>
           <div><dt>개발 인원:</dt> <dd>4명</dd></div>
@@ -30,7 +30,7 @@
     <div class="container detail-layout">
       <nav class="case-toc" aria-label="프로젝트 목차">
         <a href="#overview">01 프로젝트 소개</a><a href="#ownership">02 담당 범위</a>
-        <a href="#cases">03 문제 해결 과정</a><a href="#results">04 결과와 검증</a>
+        <a href="#flows">03 기능 흐름</a><a href="#cases">04 문제 해결 과정</a><a href="#results">05 결과와 검증</a>
       </nav>
       <div class="detail-content">
         <section id="overview"><p class="eyebrow">Overview</p><h2>어떤 서비스인가요?</h2>
@@ -48,11 +48,11 @@
         <section id="ownership"><p class="eyebrow">My contribution</p><h2>제가 맡은 범위</h2>
           <p class="lead">Spring Boot API와 인증 구조를 설계하고 Swagger로 프론트엔드 팀과 요청·응답 형식을 공유했습니다. Docker로 서버를 구성하고 GitHub Actions에서 AWS EC2로 배포하는 작업도 맡았습니다.</p><div class="scope-grid"><article><h3>문제</h3><p>Google Form으로 분산되던 행사 출결 정보를 세션·멤버 단위로 관리할 필요가 있었습니다.</p></article><article><h3>담당</h3><p>백엔드 팀원으로 Spring Boot API·인증 구조와 배포 환경을 설계했습니다.</p></article><article><h3>협업</h3><p>Swagger로 프론트엔드와 요청·응답 계약을 공유했습니다.</p></article><article><h3>구현</h3><p>Docker·AWS EC2·GitHub Actions 기반 배포 환경을 구성했습니다.</p></article></div>
 
-
         </section>
+        <section id="flows"><h2>담당 기능의 작동 흐름</h2><figure class="flow-figure"><figcaption>멤버와 게스트의 세션 출석 처리</figcaption><ol role="list"><li><strong>출석 제출</strong><p>참가자가 이름을 제출하면 서버가 세션 ID로 해당 행사의 기수를 조회합니다.</p></li><li><strong>명단 대조</strong><p>해당 기수의 멤버 명단에서 이름을 찾고, 명단에 없으면 게스트로 분류합니다.</p></li><li><strong>중복 확인</strong><p>멤버는 세션별 출석 상태를, 게스트는 같은 세션에 같은 이름의 기록이 있는지 확인합니다.</p></li><li><strong>출석 기록</strong><p>첫 제출이면 멤버는 출석 상태를 갱신하고 게스트는 새 기록을 추가하며, 중복 제출은 거절합니다.</p></li></ol></figure></section>
         <section id="cases"><p class="eyebrow">Problem → Decision → Evidence</p><h2>문제와 해결 과정</h2><article class="case-study" id="case-1">
           <p class="eyebrow">Case 01</p><h3>행사가 끝나면 출석 기록이 여러 폼에 흩어졌습니다</h3>
-          <dl class="case-breakdown"><div><dt>문제</dt><dd>Google Form으로 분산되던 행사 출결 정보를 세션·멤버 단위로 관리할 필요가 있었습니다.</dd></div><div><dt>변경</dt><dd>행사 세션과 멤버를 연결해 출석 기록을 관리하도록 설계했습니다.</dd></div></dl><div class="evidence-links"></div></article></section>
+          <dl class="case-breakdown"><div><dt>문제</dt><dd>Google Form으로 분산되던 행사 출결 정보를 세션·멤버 단위로 관리할 필요가 있었습니다.</dd></div><div><dt>변경</dt><dd>행사 세션과 멤버를 연결해 출석 기록을 관리하도록 설계했습니다.</dd></div></dl></article></section>
         <section id="results"><p class="eyebrow">Results</p><h2>변경한 동작과 검증 근거</h2>
           <ul class="result-list"><li>운영진이 대시보드에서 세션별 출석 현황을 확인할 수 있습니다.</li></ul>
         </section>
