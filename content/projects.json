@@ -129,16 +129,16 @@
       ],
       [
         "홈 열기",
-        "https://frontend-rust-psi-13.vercel.app/"
+        "https://yeogido.kr/"
       ],
       [
         "코스 페이지 열기",
-        "https://frontend-rust-psi-13.vercel.app/yeogido-course"
+        "https://yeogido.kr/yeogido-course"
       ]
     ],
     "team": 11,
     "logo": "yeogido-mark.png",
-    "website": "https://frontend-rust-psi-13.vercel.app/",
+    "website": "https://yeogido.kr/",
     "screens": [
       {
         "image": "yeogido-screens.webp",

@@ -23,10 +23,7 @@ def service_status(project):
 def service_link(project):
     if project['status'] != 'live':
         return ''
-    url = project['website']
-    address = urlsplit(url)
-    display = e(address.netloc + address.path.rstrip('/'))
-    return f'<a class="service-url" href="{e(url)}" target="_blank" rel="noopener noreferrer" aria-label="{e(project["name"])} 서비스 방문 · {display}">{display}</a>'
+    return f'<a class="service-url" href="{e(project["website"])}" target="_blank" rel="noopener noreferrer" aria-label="{e(project["name"])} 사이트 바로가기">사이트 바로가기</a>'
 
 
 def tags(project):

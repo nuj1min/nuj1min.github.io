@@ -77,7 +77,7 @@ p, h1, h2, h3, figure, dl, dd { margin: 0; }
 .service-status.live { --status-color: #30d158; }
 .service-status.stopped { --status-color: #ff776e; }
 .project-title-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; }
-.service-url { min-width: 0; max-width: 100%; padding-block: 5px; color: var(--accent); font: 500 12px/1.5 var(--mono); text-decoration: underline; text-underline-offset: .3em; text-decoration-color: #516b90; overflow-wrap: anywhere; }
+.service-url { padding-block: 5px; color: var(--accent); font-size: 14px; font-weight: 550; text-decoration: underline; text-underline-offset: .3em; text-decoration-color: #516b90; }
 .service-url:is(:hover, :focus-visible) { color: var(--text); text-decoration-color: currentColor; }
 .work-title { display: flex; align-items: center; gap: 15px; }
 .project-mark { flex: none; width: 60px; height: 60px; object-fit: contain; border-radius: 12px; background: #fff; border: 1px solid #ffffff20; }
