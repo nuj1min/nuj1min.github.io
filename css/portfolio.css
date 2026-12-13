@@ -26,7 +26,7 @@ p, h1, h2, h3, figure, dl, dd { margin: 0; }
 .site-header { position: sticky; top: 0; z-index: 10; border-bottom: 1px solid var(--line); background: #0b1320f5; }
 .header-inner { min-height: 68px; display: flex; align-items: center; gap: clamp(18px, 3vw, 40px); }
 .brand { display: inline-flex; align-items: center; gap: 8px; }
-.brand::after, .activity-status::before { content: ""; width: 8px; height: 8px; flex: none; border-radius: 50%; background: #30d158; box-shadow: 0 0 0 2px #30d15814; }
+.brand::after, .activity-status::after { content: ""; width: 8px; height: 8px; flex: none; border-radius: 50%; background: #30d158; box-shadow: 0 0 0 2px #30d15814; }
 .brand strong { font-size: 24px; line-height: 1; letter-spacing: -.065em; font-weight: 760; }
 .site-nav { display: flex; align-items: center; gap: clamp(14px, 2.5vw, 32px); margin-left: auto; }
 .site-nav a { padding: 10px 0; color: var(--muted); font-size: 14px; font-weight: 540; }
