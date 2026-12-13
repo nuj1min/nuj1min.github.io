@@ -103,19 +103,19 @@ def card(project, index):
         url = repositories[0][1]
         repo_label = e(f'{project["name"]} GitHub 저장소')
         repo_button = f'''<a class="github-icon-link" href="{e(url)}" target="_blank" rel="noopener noreferrer" aria-label="{repo_label}" title="{repo_label}"><img src="images/github-mark.svg" width="22" height="22" alt=""></a>'''
-    return f'''<article class="case-preview" {'id="featured-project"' if index == 0 else ''}>
+    featured = ' id="featured-project"' if index == 0 else ''
+    return f'''<article class="case-preview"{featured}>
       <div class="case-preview-heading">
         <p class="eyebrow" lang="en">Selected work / 0{index + 1} {service_status(project)}</p>
         <div class="project-title-row"><a class="work-title project-title-link" href="{e(detail_url)}">{mark(project)}<h3>{e(project['name'])}<span>{e(project['english'])}</span></h3></a>{service_link(project)}</div>
         <p class="project-summary">{e(project.get('cardSummary', project['summary']))}</p>
-        {project_facts(project)}
-        {tags(project)}
       </div>
+      {card_preview(project, detail_url)}
       <div class="case-preview-body">
         <p class="role-label">{e(project['role'])}</p>
         <p class="ownership">{e(project['ownership'])}</p>
-
-        {card_preview(project, detail_url)}
+        {project_facts(project)}
+        {tags(project)}
         <div class="case-actions"><a class="button button-primary" href="{e(detail_url)}" aria-label="{e(project['name'])} Show More">Show More</a>
         {repo_button}</div>
       </div>
@@ -154,12 +154,12 @@ def detail(project):
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{e(project['name'])} | 김민준 프로젝트 사례</title>
   <meta name="description" content="{e(project['headline'])}. {e(project['ownership'])}">
-  <meta name="theme-color" content="#0B1320">
+  <meta name="theme-color" content="#060D18">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌱</text></svg>">
   <link rel="canonical" href="https://nuj1min.github.io/projects/{e(project['slug'])}.html">
   <link rel="preload" href="../fonts/pretendard/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../css/portfolio.css?v=type-1">
-  <script src="../js/reveal.js?v=4" defer></script>
+  <link rel="stylesheet" href="../css/portfolio.css?v=navy-16">
+  <script src="../js/reveal.js?v=5" defer></script>
 </head>
 <body class="detail-page">
   <a class="skip-link" href="#main">본문으로 바로가기</a>

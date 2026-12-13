@@ -3,18 +3,13 @@
   if (reducedMotion.matches || !('IntersectionObserver' in window)) return;
 
   const selectors = [
-    '.signal-grid > div', '.section-heading', '.case-preview', '.timeline > li',
-    '.skills-grid > article', '.profile-details > div', '.contact-inner',
+    '.hero-visual', '.hero-info', '.section-heading', '.case-preview', '.timeline > li',
+    '.skills-grid > article', '.contact-inner',
     '.detail-content h2', '.detail-content .lead', '.case-summary', '.scope-grid > article',
     '.screen-grid > figure', '.flow-figure',
     '.case-study', '.result-list',
   ];
-  const items = Array.from(document.querySelectorAll(selectors.join(', ')))
-    .filter(element => element.getBoundingClientRect().bottom > 0);
-  // On short screens the portrait enters on scroll, after the introduction has played.
-  const portrait = document.querySelector('.hero-visual');
-  if (portrait && portrait.getBoundingClientRect().top >= window.innerHeight) items.push(portrait);
-
+  const items = document.querySelectorAll(selectors.join(', '));
   const observer = new IntersectionObserver(entries => {
     for (const { target, isIntersecting } of entries) {
       if (!isIntersecting) continue;
@@ -22,9 +17,14 @@
       if (target.matches(':target, :focus-within')) target.removeAttribute('data-reveal');
       else target.dataset.reveal = 'enter';
     }
-  }, { rootMargin: '0px 0px -64px 0px' });
+  }, { rootMargin: '0px 0px -36px 0px' });
 
   for (const element of items) {
+    const bounds = element.getBoundingClientRect();
+    if (bounds.bottom <= 0 || element.matches(':target, :focus-within')) continue;
+    if (element.closest('.hero') && bounds.top < window.innerHeight - 36) {
+      element.classList.add('in-first-view');
+    }
     element.dataset.reveal = 'pending';
     observer.observe(element);
   }
