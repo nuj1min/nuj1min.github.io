@@ -45,7 +45,6 @@ p, h1, h2, h3, figure, dl, dd { margin: 0; }
 .hero-layout { position: relative; display: grid; grid-template-columns: minmax(0, 1.22fr) minmax(0, .78fr); align-items: center; gap: clamp(32px, 5.9vw, 96px); }
 .hero-copy, .hero-visual { min-width: 0; }
 .hero-copy .eyebrow { color: var(--muted); font-size: clamp(10px, 1.05vw, 12px); margin-bottom: 26px; }
-.status-dot { width: 7px; height: 7px; flex: none; border-radius: 50%; background: var(--accent); }
 .hero h1 { color: #c4d1e1; font-size: clamp(30px, 3.45vw, 51px); font-weight: 480; letter-spacing: -.06em; line-height: 1.29; }
 .hero h1 em { display: inline-block; margin-top: 5px; font-size: 1.55em; line-height: 1.18; font-weight: 790; font-style: normal; color: var(--text); letter-spacing: -.08em; }
 .hero-facts { display: flex; flex-wrap: wrap; gap: 10px clamp(18px, 2.6vw, 42px); margin-top: 32px; }
