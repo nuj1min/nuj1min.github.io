@@ -14,10 +14,16 @@ def e(value):
     return escape(str(value), quote=True)
 
 
-def links(items):
-    return '<div class="evidence-links">' + ''.join(
-        f'<a href="{e(url)}" target="_blank" rel="noopener noreferrer">{e(label)}</a>'
-        for label, url in items) + '</div>'
+def service_status(project):
+    status = project['status']
+    label = {'live': '운영 중', 'stopped': '운영 중단'}[status]
+    return f'<span class="service-status {status}">{label}</span>'
+
+
+def service_link(project):
+    if project['status'] != 'live':
+        return ''
+    return f'<a class="service-url" href="{e(project["website"])}" target="_blank" rel="noopener noreferrer" aria-label="{e(project["name"])} 사이트 바로가기">사이트 바로가기</a>'
 
 
 def tags(project):
@@ -61,13 +67,9 @@ def repository_links(project):
 
 
 def project_destinations(project):
-    destinations = []
-    if project.get("website"):
-        destinations.append(("웹사이트 방문", project["website"]))
-    destinations.extend(repository_links(project))
     anchors = "".join(
         f'<a href="{e(url)}" target="_blank" rel="noopener noreferrer">{e(label)}</a>'
-        for label, url in destinations
+        for label, url in repository_links(project)
     )
     return f'<nav class="project-destinations" aria-label="프로젝트 바로가기">{anchors}</nav>' if anchors else ""
 
@@ -103,8 +105,8 @@ def card(project, index):
         repo_button = f'''<a class="github-icon-link" href="{e(url)}" target="_blank" rel="noopener noreferrer" aria-label="{repo_label}" title="{repo_label}"><img src="images/github-mark.svg" width="22" height="22" alt=""></a>'''
     return f'''<article class="case-preview" {'id="featured-project"' if index == 0 else ''}>
       <div class="case-preview-heading">
-        <p class="eyebrow">Selected work / 0{index + 1}</p>
-        <a class="work-title project-title-link" href="{e(detail_url)}">{mark(project)}<h3>{e(project['name'])}<span>{e(project['english'])}</span></h3></a>
+        <p class="eyebrow">Selected work / 0{index + 1} {service_status(project)}</p>
+        <div class="project-title-row"><a class="work-title project-title-link" href="{e(detail_url)}">{mark(project)}<h3>{e(project['name'])}<span>{e(project['english'])}</span></h3></a>{service_link(project)}</div>
         <p class="project-summary">{e(project.get('cardSummary', project['summary']))}</p>
         {project_facts(project)}
         {tags(project)}
@@ -124,10 +126,17 @@ def scope_note(project, key):
     return f'<p class="scope-note">{e(project[key])}</p>' if project.get(key) else ""
 
 
+def feature_flow(flow):
+    steps = ''.join(
+        f'<li><strong>{e(step["title"])}</strong><p>{e(step["text"])}</p></li>'
+        for step in flow['steps']
+    )
+    return f'<figure class="flow-figure"><figcaption>{e(flow["title"])}</figcaption><ol role="list">{steps}</ol></figure>'
+
+
 def detail(project):
     scope = ''.join(f'<article><h3>{e(title)}</h3><p>{e(body)}</p></article>' for title, body in project['scope'])
-    flow = ''.join(f'<li>{e(step)}</li>' for step in project.get('flow', []))
-    flow_figure = f'''<figure class="flow-figure"><figcaption>{e(project['flowTitle'])}</figcaption><ol>{flow}</ol></figure>''' if flow else ''
+    flows = '\n'.join(feature_flow(flow) for flow in project['flows'])
     cases = ''
     for index, case in enumerate(project['cases'], 1):
         rows = []
@@ -137,7 +146,7 @@ def detail(project):
                 rows.append(f'<div{style}><dt>{label}</dt><dd>{e(case[key])}</dd></div>')
         cases += f'''<article class="case-study" id="case-{index}">
           <p class="eyebrow">Case 0{index}</p><h3>{e(case['title'])}</h3>
-          <dl class="case-breakdown">{''.join(rows)}</dl>{links(case['links'])}</article>'''
+          <dl class="case-breakdown">{''.join(rows)}</dl></article>'''
     results = ''.join(f'<li>{e(result)}</li>' for result in project['results'])
     return f'''<!doctype html>
 <html lang="ko">
@@ -148,7 +157,7 @@ def detail(project):
   <meta name="theme-color" content="#0B1320">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌱</text></svg>">
   <link rel="canonical" href="https://nuj1min.github.io/projects/{e(project['slug'])}.html">
-  <link rel="stylesheet" href="../css/portfolio.css?v=navy-6">
+  <link rel="stylesheet" href="../css/portfolio.css?v=navy-13">
   <script src="../js/reveal.js?v=4" defer></script>
 </head>
 <body class="detail-page">
@@ -160,15 +169,15 @@ def detail(project):
   <main id="main">
     <div class="container detail-hero">
       <nav class="work-tabs" aria-label="프로젝트 선택">{project_tabs(project)}</nav>
-      <p class="eyebrow">{e(project['role'])}</p>
-      <div class="work-title">{mark(project, '../')}<h1>{e(project['name'])}</h1></div><p class="detail-subtitle">{e(project['headline'])}</p>
+      <p class="eyebrow">{e(project['role'])} {service_status(project)}</p>
+      <div class="project-title-row"><div class="work-title">{mark(project, '../')}<h1>{e(project['name'])}</h1></div>{service_link(project)}</div><p class="detail-subtitle">{e(project['headline'])}</p>
       {project_facts(project)}{tags(project)}
       {project_destinations(project)}
     </div>
     <div class="container detail-layout">
       <nav class="case-toc" aria-label="프로젝트 목차">
         <a href="#overview">01 프로젝트 소개</a><a href="#ownership">02 담당 범위</a>
-        <a href="#cases">03 문제 해결 과정</a><a href="#results">04 결과와 검증</a>
+        <a href="#flows">03 기능 흐름</a><a href="#cases">04 문제 해결 과정</a><a href="#results">05 결과와 검증</a>
       </nav>
       <div class="detail-content">
         <section id="overview"><p class="eyebrow">Overview</p><h2>어떤 서비스인가요?</h2>
@@ -182,8 +191,8 @@ def detail(project):
         <section id="ownership"><p class="eyebrow">My contribution</p><h2>제가 맡은 범위</h2>
           <p class="lead">{e(project['ownership'])}</p><div class="scope-grid">{scope}</div>
 {scope_note(project, 'boundary')}
-{flow_figure}
         </section>
+        <section id="flows"><h2>담당 기능의 작동 흐름</h2>{flows}</section>
         <section id="cases"><p class="eyebrow">Problem → Decision → Evidence</p><h2>문제와 해결 과정</h2>{cases}</section>
         <section id="results"><p class="eyebrow">Results</p><h2>변경한 동작과 검증 근거</h2>
           <ul class="result-list">{results}</ul>{scope_note(project, 'note')}
