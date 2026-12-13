@@ -8,7 +8,7 @@
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌱</text></svg>">
   <link rel="canonical" href="https://nuj1min.github.io/projects/yeogido.html">
   <link rel="preload" href="../fonts/pretendard/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../css/portfolio.css?v=navy-16">
+  <link rel="stylesheet" href="../css/portfolio.css?v=navy-18">
   <script src="../js/reveal.js?v=5" defer></script>
 </head>
 <body class="detail-page">
@@ -20,13 +20,19 @@
   <main id="main">
     <div class="container detail-hero">
       <nav class="work-tabs" aria-label="프로젝트 선택"><a href="yeogido.html" aria-current="page">여기도</a><a href="dasi-find.html">다시찾음</a><a href="whatshu.html">Whatshu</a><a href="crossy-hufs.html">Crossy HUFS</a></nav>
-      <p class="eyebrow">개발팀원 · 백엔드 인증·회원 <span class="service-status live" lang="ko">운영 중</span></p>
-      <div class="project-title-row"><div class="work-title"><img class="project-mark" src="../images/projects/yeogido-mark.png" width="64" height="64" alt=""><h1>여기도</h1></div><a class="service-url" href="https://yeogido.kr/" target="_blank" rel="noopener noreferrer" aria-label="여기도 사이트 바로가기">사이트 바로가기</a></div><p class="detail-subtitle">동시 재발급과 여러 기기를 고려한 인증 흐름</p>
-      <dl class="case-period">
+      <div class="detail-intro">
+        <div>
+          <p class="eyebrow">개발팀원 · 백엔드 인증·회원 <span class="service-status live" lang="ko">운영 중</span></p>
+          <div class="project-title-row"><div class="work-title"><img class="project-mark" src="../images/projects/yeogido-mark.png" width="64" height="64" alt=""><h1>여기도</h1></div><a class="service-url" href="https://yeogido.kr/" target="_blank" rel="noopener noreferrer" aria-label="여기도 사이트 바로가기">사이트 바로가기</a></div>
+          <p class="detail-subtitle">동시 재발급과 여러 기기를 고려한 인증 흐름</p>
+          <dl class="case-period">
           <div><dt>개발 기간:</dt> <dd>2026년 7월 ~ 12월</dd></div>
           <div><dt>개발 인원:</dt> <dd>11명</dd></div>
         </dl><ul class="tag-list" aria-label="기술 스택"><li>Java</li><li>Spring Boot</li><li>Spring Security</li><li>JPA</li><li>MySQL</li><li>Redis</li><li>JUnit 5</li></ul>
-      <nav class="project-destinations" aria-label="프로젝트 바로가기"><a href="https://github.com/yeogido/backend" target="_blank" rel="noopener noreferrer">백엔드 저장소</a><a href="https://github.com/yeogido/frontend" target="_blank" rel="noopener noreferrer">프론트엔드 저장소</a></nav>
+          <nav class="project-destinations" aria-label="프로젝트 바로가기"><a href="https://github.com/yeogido/backend" target="_blank" rel="noopener noreferrer">백엔드 저장소</a><a href="https://github.com/yeogido/frontend" target="_blank" rel="noopener noreferrer">프론트엔드 저장소</a></nav>
+        </div>
+        <figure class="preview-screens detail-preview"><a class="screen-image" href="../images/screens/yeogido-home.webp" target="_blank" rel="noopener noreferrer" aria-label="여기도 홈 · 여행지 탐색 크게 보기"><img src="../images/screens/yeogido-home.webp" width="1512" height="799" alt="여기도 홈 · 여행지 탐색" loading="eager"></a></figure>
+      </div>
     </div>
     <div class="container detail-layout">
       <nav class="case-toc" aria-label="프로젝트 목차">
@@ -41,13 +47,7 @@
           <div><dt>선택</dt><dd>Redis 원자적 교체와 세션별 저장을 적용하고, 인증 경로마다 회원 상태 검증을 반영했습니다.</dd></div>
           <div><dt>결과</dt><dd>토큰 비교·교체 성공과 실패를 단위 테스트로 검증하고, 현재 세션 로그아웃과 탈퇴 시 전체 세션 정리를 구분했습니다.</dd></div>
         </dl>
-          <div class="screen-gallery" id="screens"><h3>프로젝트 화면</h3><div class="screen-grid"><figure class="screen-wide">
-          <a class="screen-image" href="../images/yeogido-screens.webp" target="_blank" rel="noopener noreferrer" aria-label="서비스 소개용 와이어프레임 · 소상공인 홍보 화면. 제 담당 영역은 인증·회원입니다. 크게 보기"><img src="../images/yeogido-screens.webp" width="1230" height="808" alt="서비스 소개용 와이어프레임 · 소상공인 홍보 화면. 제 담당 영역은 인증·회원입니다." loading="lazy"></a>
-        </figure><figure>
-          <a class="screen-image" href="../images/screens/yeogido-home.webp" target="_blank" rel="noopener noreferrer" aria-label="여기도 홈 · 여행지 탐색 크게 보기"><img src="../images/screens/yeogido-home.webp" width="1512" height="799" alt="여기도 홈 · 여행지 탐색" loading="lazy"></a>
-        </figure><figure>
-          <a class="screen-image" href="../images/screens/yeogido-courses.webp" target="_blank" rel="noopener noreferrer" aria-label="여기도 코스 · 코스 목록과 필터 크게 보기"><img src="../images/screens/yeogido-courses.webp" width="1512" height="799" alt="여기도 코스 · 코스 목록과 필터" loading="lazy"></a>
-        </figure></div></div></section>
+          <div class="screen-gallery" id="screens"><h3>프로젝트 화면</h3><div class="screen-grid"><figure class="screen-wide"><a class="screen-image" href="../images/yeogido-screens.webp" target="_blank" rel="noopener noreferrer" aria-label="서비스 소개용 와이어프레임 · 소상공인 홍보 화면. 제 담당 영역은 인증·회원입니다. 크게 보기"><img src="../images/yeogido-screens.webp" width="1230" height="808" alt="서비스 소개용 와이어프레임 · 소상공인 홍보 화면. 제 담당 영역은 인증·회원입니다." loading="lazy"></a></figure><figure><a class="screen-image" href="../images/screens/yeogido-courses.webp" target="_blank" rel="noopener noreferrer" aria-label="여기도 코스 · 코스 목록과 필터 크게 보기"><img src="../images/screens/yeogido-courses.webp" width="1512" height="799" alt="여기도 코스 · 코스 목록과 필터" loading="lazy"></a></figure></div></div></section>
         <section id="ownership"><p class="eyebrow" lang="en">My contribution</p><h2>제가 맡은 범위</h2>
           <p class="lead">이메일·소셜 로그인부터 토큰 재발급, 프로필 관리, 비밀번호 재설정과 회원 탈퇴까지 인증·회원 도메인을 담당했습니다.</p><div class="scope-grid"><article><h3>인증 생명주기</h3><p>이메일 인증·회원가입·로그인, 카카오·네이버 소셜 로그인, JWT 필터, 토큰 재발급·로그아웃을 구현했습니다.</p></article><article><h3>회원 정보와 상태</h3><p>프로필 조회·수정과 이미지 처리, 비밀번호 재설정, 회원 탈퇴 및 탈퇴 회원 인증 차단 정책을 구현했습니다.</p></article><article><h3>프론트엔드 연동</h3><p>Provider별 전달값과 필수값을 구분하고, 프로필 선택값·지역 ID·Swagger 계약을 화면 요구사항에 맞췄습니다.</p></article></div>
 <p class="scope-note">여행 코스·문화 콘텐츠·소상공인 기능은 서비스 전체 범위입니다. 제 기여는 인증·회원 도메인과 프론트엔드 인증 계약을 중심으로 정리했습니다.</p>

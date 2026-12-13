@@ -35,8 +35,8 @@ def mark(project, prefix=""):
     return f'<img class="project-mark" src="{prefix}images/projects/{e(project["logo"])}" width="64" height="64" alt="">'
 
 
-def screen_image(screen, src):
-    return f'<img src="{src}" width="{int(screen["width"])}" height="{int(screen["height"])}" alt="{e(screen["alt"])}" loading="lazy">'
+def screen_image(screen, src, loading="lazy"):
+    return f'<img src="{src}" width="{int(screen["width"])}" height="{int(screen["height"])}" alt="{e(screen["alt"])}" loading="{loading}">'
 
 
 def card_preview(project, detail_url):
@@ -45,7 +45,7 @@ def card_preview(project, detail_url):
     if not images:
         return ""
     return f'''<figure class="service-figure">
-          <a class="card-screens" href="{e(detail_url)}" aria-label="{e(project['name'])} 상세 페이지 열기">{''.join(images)}</a>
+          <a class="preview-screens card-screens" href="{e(detail_url)}" aria-label="{e(project['name'])} 상세 페이지 열기">{''.join(images)}</a>
         </figure>'''
 
 
@@ -74,16 +74,26 @@ def project_destinations(project):
     return f'<nav class="project-destinations" aria-label="프로젝트 바로가기">{anchors}</nav>' if anchors else ""
 
 
+def screen_link(screen, loading="lazy"):
+    src = "../images/" + e(screen["image"])
+    return f'<a class="screen-image" href="{src}" target="_blank" rel="noopener noreferrer" aria-label="{e(screen["alt"])} 크게 보기">{screen_image(screen, src, loading)}</a>'
+
+
+def detail_preview(project):
+    screens = project["screens"]
+    links = ''.join(screen_link(s, "eager") for s in screens if s.get("preview"))
+    anchor = ' id="screens"' if all(s.get("preview") for s in screens) else ''
+    return f'<figure class="preview-screens detail-preview"{anchor}>{links}</figure>' if links else ""
+
+
 def screen_gallery(project):
-    screens = []
-    for screen in project.get("screens", []):
-        src = "../images/" + e(screen["image"])
-        wide = ' class="screen-wide"' if screen.get("wide") else ''
-        screens.append(f'''<figure{wide}>
-          <a class="screen-image" href="{src}" target="_blank" rel="noopener noreferrer" aria-label="{e(screen['alt'])} 크게 보기">{screen_image(screen, src)}</a>
-        </figure>''')
-    if not screens:
+    remaining = [s for s in project["screens"] if not s.get("preview")]
+    if not remaining:
         return ""
+    screens = []
+    for screen in remaining:
+        wide = ' class="screen-wide"' if screen.get("wide") or len(remaining) == 1 else ''
+        screens.append(f'<figure{wide}>{screen_link(screen)}</figure>')
     return '<div class="screen-gallery" id="screens"><h3>프로젝트 화면</h3><div class="screen-grid">' + "".join(screens) + "</div></div>"
 
 
@@ -106,14 +116,14 @@ def card(project, index):
     featured = ' id="featured-project"' if index == 0 else ''
     return f'''<article class="case-preview"{featured}>
       <div class="case-preview-heading">
-        <p class="eyebrow" lang="en">Selected work / 0{index + 1} {service_status(project)}</p>
+        <p class="eyebrow" lang="en">Projects / {index + 1:02d} {service_status(project)}</p>
         <div class="project-title-row"><a class="work-title project-title-link" href="{e(detail_url)}">{mark(project)}<h3>{e(project['name'])}<span>{e(project['english'])}</span></h3></a>{service_link(project)}</div>
-        <p class="project-summary">{e(project.get('cardSummary', project['summary']))}</p>
+        <p class="role-label">{e(project['role'])}</p>
+        <p class="project-summary">{e(project['cardSummary'])}</p>
+        <p class="project-outcome">{e(project['cardOutcome'])}</p>
       </div>
       {card_preview(project, detail_url)}
       <div class="case-preview-body">
-        <p class="role-label">{e(project['role'])}</p>
-        <p class="ownership">{e(project['ownership'])}</p>
         {project_facts(project)}
         {tags(project)}
         <div class="case-actions"><a class="button button-primary" href="{e(detail_url)}" aria-label="{e(project['name'])} Show More">Show More</a>
@@ -158,7 +168,7 @@ def detail(project):
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌱</text></svg>">
   <link rel="canonical" href="https://nuj1min.github.io/projects/{e(project['slug'])}.html">
   <link rel="preload" href="../fonts/pretendard/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../css/portfolio.css?v=navy-16">
+  <link rel="stylesheet" href="../css/portfolio.css?v=navy-18">
   <script src="../js/reveal.js?v=5" defer></script>
 </head>
 <body class="detail-page">
@@ -170,10 +180,16 @@ def detail(project):
   <main id="main">
     <div class="container detail-hero">
       <nav class="work-tabs" aria-label="프로젝트 선택">{project_tabs(project)}</nav>
-      <p class="eyebrow">{e(project['role'])} {service_status(project)}</p>
-      <div class="project-title-row"><div class="work-title">{mark(project, '../')}<h1>{e(project['name'])}</h1></div>{service_link(project)}</div><p class="detail-subtitle">{e(project['headline'])}</p>
-      {project_facts(project)}{tags(project)}
-      {project_destinations(project)}
+      <div class="detail-intro">
+        <div>
+          <p class="eyebrow">{e(project['role'])} {service_status(project)}</p>
+          <div class="project-title-row"><div class="work-title">{mark(project, '../')}<h1>{e(project['name'])}</h1></div>{service_link(project)}</div>
+          <p class="detail-subtitle">{e(project['headline'])}</p>
+          {project_facts(project)}{tags(project)}
+          {project_destinations(project)}
+        </div>
+        {detail_preview(project)}
+      </div>
     </div>
     <div class="container detail-layout">
       <nav class="case-toc" aria-label="프로젝트 목차">
