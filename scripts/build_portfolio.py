@@ -97,13 +97,13 @@ def screen_gallery(project):
     return '<div class="screen-gallery" id="screens"><h3>프로젝트 화면</h3><div class="screen-grid">' + "".join(screens) + "</div></div>"
 
 
-def project_facts(project, *, on_card=False):
-    team = f'{project["team"]}명'
-    if not on_card and project.get("teamNote"):
-        team += f' ({project["teamNote"]})'
-    facts = [("개발 기간", project["period"]), ("개발 인원", team)]
-    if on_card:
-        facts.extend([("팀 내 역할", project["role"]), ("담당 파트", project["part"])])
+def project_facts(project):
+    facts = [
+        ("개발 기간", project["period"]),
+        ("개발 인원", f'{project["team"]}명'),
+        ("팀 내 역할", project["role"]),
+        ("담당 파트", project["part"]),
+    ]
     rows = '\n          '.join(
         f'<div><dt>{label}:</dt> <dd>{e(value)}</dd></div>' for label, value in facts
     )
@@ -129,7 +129,7 @@ def card(project, index):
       </div>
       {card_preview(project, detail_url)}
       <div class="case-preview-body">
-        {project_facts(project, on_card=True)}
+        {project_facts(project)}
         {tags(project)}
         <div class="case-actions"><a class="button button-primary" href="{e(detail_url)}" aria-label="{e(project['name'])} Show More">Show More</a>
         {repo_button}</div>
@@ -149,10 +149,22 @@ def feature_flow(flow):
     return f'<figure class="flow-figure"><figcaption>{e(flow["title"])}</figcaption><ol role="list">{steps}</ol></figure>'
 
 
-def detail(project):
-    scope = ''.join(f'<article><h3>{e(title)}</h3><p>{e(body)}</p></article>' for title, body in project['scope'])
-    flows = '\n'.join(feature_flow(flow) for flow in project['flows'])
-    cases = ''
+def project_cases(project):
+    summary = f'''<dl class="case-summary">
+            <div><dt>문제</dt><dd>{e(project['problem'])}</dd></div>
+            <div><dt>선택</dt><dd>{e(project['decision'])}</dd></div>
+            <div><dt>결과</dt><dd>{e(project['result'])}</dd></div>
+          </dl>'''
+    # A single case can already be fully described by the project summary.
+    if len(project['cases']) == 1:
+        case = project['cases'][0]
+        if (case.get('problem') == project['problem'] and case.get('solution') == project['decision']
+                and not case.get('reason') and not case.get('verification')):
+            return f'''<article class="case-study" id="case-1">
+          <p class="eyebrow" lang="en">Case 01</p><h3>{e(case['title'])}</h3>
+          {summary}</article>'''
+
+    cases = summary
     for index, case in enumerate(project['cases'], 1):
         rows = []
         for key, label in (("problem", "문제"), ("solution", "변경"), ("reason", "판단"), ("verification", "검증")):
@@ -162,6 +174,12 @@ def detail(project):
         cases += f'''<article class="case-study" id="case-{index}">
           <p class="eyebrow" lang="en">Case 0{index}</p><h3>{e(case['title'])}</h3>
           <dl class="case-breakdown">{''.join(rows)}</dl></article>'''
+    return cases
+
+
+def detail(project):
+    scope = ''.join(f'<article><h3>{e(title)}</h3><p>{e(body)}</p></article>' for title, body in project['scope'])
+    flows = '\n'.join(feature_flow(flow) for flow in project['flows'])
     results = ''.join(f'<li>{e(result)}</li>' for result in project['results'])
     return f'''<!doctype html>
 <html lang="ko">
@@ -173,7 +191,7 @@ def detail(project):
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌱</text></svg>">
   <link rel="canonical" href="https://nuj1min.github.io/projects/{e(project['slug'])}.html">
   <link rel="preload" href="../fonts/pretendard/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../css/portfolio.css?v=navy-19">
+  <link rel="stylesheet" href="../css/portfolio.css?v=navy-20">
   <script src="../js/reveal.js?v=5" defer></script>
 </head>
 <body class="detail-page">
@@ -186,8 +204,8 @@ def detail(project):
     <div class="container detail-hero">
       <nav class="work-tabs" aria-label="프로젝트 선택">{project_tabs(project)}</nav>
       <div class="detail-intro">
-        <div>
-          <p class="eyebrow">{e(project['role'])} · {e(project['part'])} {service_status(project)}</p>
+        <div class="detail-intro-copy">
+          <p class="eyebrow">{service_status(project)}</p>
           <div class="project-title-row"><div class="work-title">{mark(project, '../')}<h1>{e(project['name'])}</h1></div>{service_link(project)}</div>
           <p class="detail-subtitle">{e(project['headline'])}</p>
           {project_facts(project)}{tags(project)}
@@ -204,18 +222,15 @@ def detail(project):
       <div class="detail-content">
         <section id="overview"><p class="eyebrow" lang="en">Overview</p><h2>어떤 서비스인가요?</h2>
           <p class="lead">{e(project['summary'])}</p>
-        <dl class="case-summary">
-          <div><dt>문제</dt><dd>{e(project['problem'])}</dd></div>
-          <div><dt>선택</dt><dd>{e(project['decision'])}</dd></div>
-          <div><dt>결과</dt><dd>{e(project['result'])}</dd></div>
-        </dl>
           {screen_gallery(project)}</section>
         <section id="ownership"><p class="eyebrow" lang="en">My contribution</p><h2>제가 맡은 범위</h2>
           <p class="lead">{e(project['ownership'])}</p><div class="scope-grid">{scope}</div>
 {scope_note(project, 'boundary')}
         </section>
         <section id="flows"><h2>담당 기능의 작동 흐름</h2>{flows}</section>
-        <section id="cases"><p class="eyebrow" lang="en">Problem → Decision → Evidence</p><h2>문제와 해결 과정</h2>{cases}</section>
+        <section id="cases"><p class="eyebrow" lang="en">Problem → Decision → Evidence</p><h2>문제와 해결 과정</h2>
+          {project_cases(project)}
+        </section>
         <section id="results"><p class="eyebrow" lang="en">Results</p><h2>변경한 동작과 검증 근거</h2>
           <ul class="result-list">{results}</ul>{scope_note(project, 'note')}
         </section>

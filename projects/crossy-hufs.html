@@ -8,7 +8,7 @@
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌱</text></svg>">
   <link rel="canonical" href="https://nuj1min.github.io/projects/crossy-hufs.html">
   <link rel="preload" href="../fonts/pretendard/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../css/portfolio.css?v=navy-19">
+  <link rel="stylesheet" href="../css/portfolio.css?v=navy-20">
   <script src="../js/reveal.js?v=5" defer></script>
 </head>
 <body class="detail-page">
@@ -21,13 +21,15 @@
     <div class="container detail-hero">
       <nav class="work-tabs" aria-label="프로젝트 선택"><a href="yeogido.html">여기도</a><a href="dasi-find.html">다시찾음</a><a href="whatshu.html">Whatshu</a><a href="crossy-hufs.html" aria-current="page">Crossy HUFS</a></nav>
       <div class="detail-intro">
-        <div>
-          <p class="eyebrow">팀장 · 맵 생성 및 기능 연동 <span class="service-status stopped" lang="ko">운영 중단</span></p>
+        <div class="detail-intro-copy">
+          <p class="eyebrow"><span class="service-status stopped" lang="ko">운영 중단</span></p>
           <div class="project-title-row"><div class="work-title"><img class="project-mark" src="../images/projects/crossy-boo-logo.png" width="64" height="64" alt=""><h1>Crossy HUFS</h1></div></div>
           <p class="detail-subtitle">한국외대 캠퍼스를 건너는 3D 아케이드</p>
           <dl class="case-period">
           <div><dt>개발 기간:</dt> <dd>2025년 3월 ~ 5월</dd></div>
           <div><dt>개발 인원:</dt> <dd>4명</dd></div>
+          <div><dt>팀 내 역할:</dt> <dd>팀장</dd></div>
+          <div><dt>담당 파트:</dt> <dd>맵 생성 및 기능 연동</dd></div>
         </dl><ul class="tag-list" aria-label="기술 스택"><li>C#</li><li>Unity</li><li>OOP</li><li>GitHub Projects</li></ul>
           <nav class="project-destinations" aria-label="프로젝트 바로가기"><a href="https://github.com/nuj1min/Crossy_HUFS" target="_blank" rel="noopener noreferrer">게임 저장소</a></nav>
         </div>
@@ -41,21 +43,22 @@
       </nav>
       <div class="detail-content">
         <section id="overview"><p class="eyebrow" lang="en">Overview</p><h2>어떤 서비스인가요?</h2>
-          <p class="lead">한국외대 글로벌캠퍼스를 배경으로 재해석한 3D 아케이드 게임입니다. 팀장으로 기획·일정·통합을 맡고 핵심 장애물 로직을 개발했습니다.</p>
-        <dl class="case-summary">
-          <div><dt>문제</dt><dd>무작위로 장애물을 생성할 때 같은 자리에 겹쳐 나올 수 있었습니다.</dd></div>
-          <div><dt>선택</dt><dd>맵 생성 단계에서 장애물 중복 배치를 막고 레이캐스트로 충돌을 판정했습니다.</dd></div>
-          <div><dt>결과</dt><dd>차량과 통나무를 생성하는 맵에 팀원들이 개발한 기능을 연결했습니다.</dd></div>
-        </dl>
+          <p class="lead">한국외대 글로벌캠퍼스에서 Boo가 차량을 피해 도로를 건너고 통나무를 타고 강을 건너는 3D 아케이드 게임입니다.</p>
           <div class="screen-gallery" id="screens"><h3>프로젝트 화면</h3><div class="screen-grid"><figure><a class="screen-image" href="../images/screens/crossy-play.webp" target="_blank" rel="noopener noreferrer" aria-label="팀에서 만든 3D 모델로 재구성한 Crossy HUFS 플레이 장면 크게 보기"><img src="../images/screens/crossy-play.webp" width="1440" height="810" alt="팀에서 만든 3D 모델로 재구성한 Crossy HUFS 플레이 장면" loading="lazy"></a></figure><figure><a class="screen-image" href="../images/screens/crossy-end.webp" target="_blank" rel="noopener noreferrer" aria-label="Crossy HUFS 게임 종료 화면 크게 보기"><img src="../images/screens/crossy-end.webp" width="1192" height="671" alt="Crossy HUFS 게임 종료 화면" loading="lazy"></a></figure></div></div></section>
         <section id="ownership"><p class="eyebrow" lang="en">My contribution</p><h2>제가 맡은 범위</h2>
           <p class="lead">4명 팀의 팀장으로 게임 맵 생성을 맡고, 팀원들이 만든 기능을 하나의 게임으로 연결했습니다. 차량과 통나무의 생성·충돌 판정을 구현하고 데모 일정도 관리했습니다.</p><div class="scope-grid"><article><h3>담당</h3><p>팀장으로 기획·일정·통합을 맡고 랜덤 장애물 생성 로직을 구현했습니다.</p></article><article><h3>개발</h3><p>장애물 중복 배치를 방지하고 차량·통나무 생성과 충돌 처리 구조를 개선했습니다.</p></article><article><h3>협업</h3><p>팀원 PR 통합과 빌드 안정화, 데모 일정 관리를 담당했습니다.</p></article></div>
 
         </section>
         <section id="flows"><h2>담당 기능의 작동 흐름</h2><figure class="flow-figure"><figcaption>Boo의 이동에 맞춰 이어지는 맵</figcaption><ol role="list"><li><strong>앞쪽 칸 확인</strong><p>Boo의 현재 위치를 기준으로 앞으로 이동할 타일이 충분히 생성됐는지 확인합니다.</p></li><li><strong>지형 생성</strong><p>앞쪽 칸이 부족하면 구간 규칙에 맞춰 잔디·도로·강 타일을 이어 붙입니다.</p></li><li><strong>장애물 배치</strong><p>잔디에는 같은 칸을 피해서 돌과 나무를 놓고, 도로와 강에는 각각 차량과 통나무를 생성합니다.</p></li><li><strong>지나온 칸 정리</strong><p>Boo보다 다섯 칸 넘게 뒤처진 타일을 그 위에 놓은 돌·나무와 함께 제거합니다.</p></li></ol></figure></section>
-        <section id="cases"><p class="eyebrow" lang="en">Problem → Decision → Evidence</p><h2>문제와 해결 과정</h2><article class="case-study" id="case-1">
+        <section id="cases"><p class="eyebrow" lang="en">Problem → Decision → Evidence</p><h2>문제와 해결 과정</h2>
+          <article class="case-study" id="case-1">
           <p class="eyebrow" lang="en">Case 01</p><h3>무작위로 배치한 장애물이 겹쳤습니다</h3>
-          <dl class="case-breakdown"><div><dt>문제</dt><dd>무작위로 장애물을 생성할 때 같은 자리에 겹쳐 나올 수 있었습니다.</dd></div><div><dt>변경</dt><dd>맵 생성 단계에서 장애물 중복 배치를 막고 레이캐스트로 충돌을 판정했습니다.</dd></div></dl></article></section>
+          <dl class="case-summary">
+            <div><dt>문제</dt><dd>무작위로 장애물을 생성할 때 같은 자리에 겹쳐 나올 수 있었습니다.</dd></div>
+            <div><dt>선택</dt><dd>맵 생성 단계에서 장애물 중복 배치를 막고 레이캐스트로 충돌을 판정했습니다.</dd></div>
+            <div><dt>결과</dt><dd>차량과 통나무를 생성하는 맵에 팀원들이 개발한 기능을 연결했습니다.</dd></div>
+          </dl></article>
+        </section>
         <section id="results"><p class="eyebrow" lang="en">Results</p><h2>변경한 동작과 검증 근거</h2>
           <ul class="result-list"><li>차량과 통나무를 생성하는 맵에 팀원들이 개발한 기능을 연결했습니다.</li></ul>
         </section>
