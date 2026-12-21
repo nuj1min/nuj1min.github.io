@@ -140,6 +140,7 @@ p, h1, h2, h3, figure, dl, dd { margin: 0; }
 .service-url:is(:hover, :focus-visible) { color: var(--text); text-decoration-color: currentColor; }
 .work-title { display: flex; align-items: center; gap: 15px; }
 .project-mark { flex: none; width: 60px; height: 60px; object-fit: contain; border-radius: 12px; background: #fff; border: 1px solid #ffffff20; }
+.project-mark[src$="/refind-mark.svg"] { background: transparent; border: 0; border-radius: 0; }
 .project-title-link { width: fit-content; border-radius: 4px; }
 .project-title-link:hover h3, .project-title-link:focus-visible h3 { color: var(--accent); }
 .service-figure { grid-area: preview; display: grid; align-self: center; min-width: 0; }

@@ -181,10 +181,10 @@
     ]
   },
   {
-    "slug": "dasi-find",
+    "slug": "refind",
     "status": "live",
-    "name": "다시찾음",
-    "english": "Dasi Find",
+    "name": "Refind",
+    "english": "Lost & Found",
     "role": "팀장",
     "part": "웹 단독 개발 및 배포",
     "period": "2026년 7월 ~ 10월",
@@ -329,20 +329,20 @@
       ]
     ],
     "team": 4,
-    "logo": "dasi-engraved-navy.svg",
+    "logo": "refind-mark.svg",
     "website": "https://dasifind.vercel.app/",
     "screens": [
       {
-        "image": "screens/dasi-landing.webp",
-        "alt": "공개 첫 화면 · 분실물 등록과 후보 확인 안내",
+        "image": "screens/refind-landing.webp",
+        "alt": "Refind 모바일 첫 화면에서 분실물 등록과 30일간의 습득물 비교를 안내하는 모습",
         "width": 780,
         "height": 1688,
         "device": "phone",
         "preview": true
       },
       {
-        "image": "screens/dasi-login.webp",
-        "alt": "로그인 · 수색카드와 후보 확인을 위한 진입 화면",
+        "image": "screens/refind-login.webp",
+        "alt": "Refind 모바일 이메일 로그인 화면",
         "width": 780,
         "height": 1688,
         "device": "phone",
