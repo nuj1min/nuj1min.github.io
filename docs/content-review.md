@@ -6,7 +6,7 @@
 
 - Refind의 프론트엔드, 백엔드와 배포를 담당했다. AI 모델과 데이터 수집은 팀의 별도 담당 영역이다.
 - Refind의 [첫 화면](https://dasifind.vercel.app/)과 [로그인 화면](https://dasifind.vercel.app/login)은 Vercel에 배포된 사이트에서 모바일 크기(390×844)의 두 배 해상도로 캡처했다.
-- Refind의 수색카드 등록, 후보 목록과 상세 화면은 [프론트엔드 배포 브랜치](https://github.com/dasi-find/FE/tree/fe35cce2fb6047fa2842f40cfe6682d423137a6b)를 로컬에서 실행해 캡처했다. 팀의 모바일 시안에 쓰인 예시 사진과 테스트 데이터를 사용했다. 습득물 정보와 적합도는 화면 시연용이다.
+- Refind의 [수색카드 기본 정보 입력과 후보 목록·상세](https://github.com/dasi-find/FE/tree/fe35cce2fb6047fa2842f40cfe6682d423137a6b), [사진과 특징 입력](https://github.com/dasi-find/FE/tree/0cf22f57d70bf24e1580b7bba1212d00a1f1ad16) 화면은 프론트엔드를 로컬에서 실행해 캡처했다. 팀의 모바일 시안에 쓰인 예시 사진과 테스트 데이터를 사용했다. 습득물 정보와 적합도는 화면 시연용이다.
 - 여기도: 인증·회원 담당. 서비스 전체 기능과 개인 기여를 구분.
 - 초기 JavaScript 약 51% 감소는 FE #58의 빌드 산출물 기준. 로딩 시간 개선율로 쓰지 않음.
 - 테스트 수는 각 PR 당시 전체 테스트 수. 서로 합산하거나 최신 결과로 쓰지 않음.

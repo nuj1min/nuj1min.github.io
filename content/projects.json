@@ -342,11 +342,18 @@
         "preview": true
       },
       {
-        "scene": "수색카드 등록",
         "preview": true,
         "device": "phone",
         "image": "screens/refind-registration.webp",
         "alt": "지갑을 선택하고 물품명과 대표 색상을 입력한 수색카드 등록 화면",
+        "width": 780,
+        "height": 1640
+      },
+      {
+        "scene": "사진과 특징 입력",
+        "device": "phone",
+        "image": "screens/refind-features.webp",
+        "alt": "수색카드 등록 2단계에서 남색 카드지갑의 참고 사진을 첨부하고 오른쪽 아래 은색 장식을 설명한 화면",
         "width": 780,
         "height": 1640
       },
