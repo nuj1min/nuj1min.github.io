@@ -342,15 +342,8 @@
         "preview": true
       },
       {
-        "image": "screens/refind-login.webp",
-        "alt": "Refind 모바일 이메일 로그인 화면",
-        "width": 780,
-        "height": 1688,
-        "device": "phone",
-        "preview": true
-      },
-      {
         "scene": "수색카드 등록",
+        "preview": true,
         "device": "phone",
         "image": "screens/refind-registration.webp",
         "alt": "지갑을 선택하고 물품명과 대표 색상을 입력한 수색카드 등록 화면",
