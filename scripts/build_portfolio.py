@@ -114,13 +114,14 @@ def screen_gallery(project):
     for screens in scenes:
         title = screens[0].get("scene")
         label = f'<figcaption>{e(title)}</figcaption>' if title else ''
-        if len(screens) > 1:
+        if len(screens) > 1 or screens[0].get("device") == "phone":
             links = ''.join(screen_link(s, framed=True) for s in screens)
             media = f'<div class="{device_classes(screens)}">{links}</div>'
         else:
             media = screen_link(screens[0])
         figures.append(f'<figure>{label}{media}</figure>')
-    return '<div class="screen-gallery" id="screens"><h3>프로젝트 화면</h3><div class="screen-grid">' + "".join(figures) + "</div></div>"
+    note = f' <small>{e(project["galleryNote"])}</small>' if project.get("galleryNote") else ""
+    return f'<div class="screen-gallery" id="screens"><h3>프로젝트 화면{note}</h3><div class="screen-grid">{"".join(figures)}</div></div>'
 
 
 def project_facts(project):
@@ -202,7 +203,7 @@ def detail(project):
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌱</text></svg>">
   <link rel="canonical" href="https://nuj1min.github.io/projects/{e(project['slug'])}.html">
   <link rel="preload" href="../fonts/pretendard/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../css/portfolio.css?v=navy-23">
+  <link rel="stylesheet" href="../css/portfolio.css?v=navy-24">
   <script src="../js/reveal.js?v=6" defer></script>
 </head>
 <body class="detail-page">

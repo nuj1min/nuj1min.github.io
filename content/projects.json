@@ -331,6 +331,7 @@
     "team": 4,
     "logo": "refind-mark.svg",
     "website": "https://dasifind.vercel.app/",
+    "galleryNote": "예시 데이터",
     "screens": [
       {
         "image": "screens/refind-landing.webp",
@@ -347,6 +348,30 @@
         "height": 1688,
         "device": "phone",
         "preview": true
+      },
+      {
+        "scene": "수색카드 등록",
+        "device": "phone",
+        "image": "screens/refind-registration.webp",
+        "alt": "지갑을 선택하고 물품명과 대표 색상을 입력한 수색카드 등록 화면",
+        "width": 780,
+        "height": 1640
+      },
+      {
+        "scene": "후보 목록",
+        "device": "phone",
+        "image": "screens/refind-candidates.webp",
+        "alt": "수색카드와 비슷한 습득물 세 개를 예시 적합도와 추천 이유로 비교하는 화면",
+        "width": 780,
+        "height": 1640
+      },
+      {
+        "scene": "후보 상세",
+        "device": "phone",
+        "image": "screens/refind-candidate-detail.webp",
+        "alt": "첫 번째 후보인 남색 카드지갑의 사진과 습득 장소, 보관기관을 확인하는 예시 화면",
+        "width": 780,
+        "height": 1640
       }
     ]
   },

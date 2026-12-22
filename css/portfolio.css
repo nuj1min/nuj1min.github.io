@@ -160,6 +160,8 @@ p, h1, h2, h3, figure, dl, dd { margin: 0; }
 .devices-laptop-phone { aspect-ratio: 100 / 71; }
 .devices-laptop-phone > :first-child { width: 82%; place-self: start; margin: 3% 0 0 6%; }
 .devices-laptop-phone > :last-child { width: 25%; place-self: end; margin: 0 2% 2% 0; z-index: 1; }
+.devices-phone { max-width: 300px; }
+.devices-phone > .screen-image { width: 86%; margin: 7% 0 8%; }
 .devices-phone-phone { max-width: 524px; aspect-ratio: 100 / 88; }
 .devices-phone-phone > * { width: 35%; }
 .devices-phone-phone > :first-child { place-self: start; margin: 2% 0 0 12%; }
@@ -205,6 +207,7 @@ p, h1, h2, h3, figure, dl, dd { margin: 0; }
               0 0 0 5cqi #30333b, 0 5cqi 10cqi 3cqi #0005;
 }
 .devices-laptop-phone .phone .display { background: #f1f1f1; }
+.phone .display:has(img[src*="/refind-candidate"]) { background: #f2f3f7; }
 .phone .display::before {
   width: 28%;
   height: 3.1%;
@@ -630,9 +633,11 @@ p, h1, h2, h3, figure, dl, dd { margin: 0; }
 /* Verified project screens stay at their original aspect ratio. */
 .screen-gallery { margin-top: 34px; container-type: inline-size; }
 .screen-gallery h3 { font-size: 19px; letter-spacing: -.03em; }
+.screen-gallery h3 small { margin-left: 8px; font-size: 13px; font-weight: 500; color: var(--quiet); }
 .screen-grid { display: grid; align-items: start; gap: 24px 18px; margin-top: 16px; }
 .screen-grid figure { display: grid; min-width: 0; gap: 10px; }
 .screen-grid figcaption { color: var(--muted); font-weight: 600; font-size: 15px; letter-spacing: -.02em; }
+.screen-grid figure:has(> .devices-phone) { text-align: center; }
 .screen-grid figure > .screen-image img {
   width: 100%;
   height: auto;
@@ -640,10 +645,13 @@ p, h1, h2, h3, figure, dl, dd { margin: 0; }
   border-radius: 8px;
 }
 .screen-grid figure > .screen-image:is(:hover, :focus-visible) img { border-color: var(--accent); }
+@container (min-width: 560px) {
+  .screen-grid:has(.devices-phone) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
 @container (min-width: 680px) {
   .screen-grid { grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
   /* Preserve the full 16:10 title screen beside the two 16:9 game screens. */
-  .screen-grid:has(> figure:nth-child(3):last-child) { grid-template-columns: .9fr 1fr 1fr; }
+  .screen-grid:has(> figure:nth-child(3):last-child > .screen-image) { grid-template-columns: .9fr 1fr 1fr; }
 }
 
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
